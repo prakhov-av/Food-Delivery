@@ -1,6 +1,5 @@
 import { UUID } from 'node:crypto';
 import { QdrantPayload } from './qdrant-payload';
-import { Chunk } from '../../../../ingestion/types/chunk';
 
 /**
    * Определяет типизированную структуру «QdrantPoint», используемую при обмене данными между компонентами.
@@ -8,5 +7,5 @@ import { Chunk } from '../../../../ingestion/types/chunk';
 export class QdrantPoint {
   id: UUID;
   vector: number[];
-  payload: Chunk;
+  payload: QdrantPayload;
 }

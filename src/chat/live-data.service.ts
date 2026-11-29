@@ -241,14 +241,16 @@ export class LiveDataService {
    * Раньше число подставлялось как есть: немецкий пользователь видел
    * «12.5 €» вместо «12,50 €».
    */
-  private formatPrice(lang: Lang, totalPrice: number): string {
+  private formatPrice(lang: Lang, totalPrice: number | string): string {
+    const amount: number = Number(totalPrice);
+
     try {
       return new Intl.NumberFormat(NUMBER_LOCALES[lang], {
         style: 'currency',
         currency: 'EUR',
-      }).format(Number(totalPrice));
+      }).format(amount);
     } catch {
-      return `${Number(totalPrice)} €`;
+      return `${amount} €`;
     }
   }
 

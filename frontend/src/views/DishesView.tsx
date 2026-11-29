@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
 import { api, apiList } from '../api';
 import {
   addGuestOrderItem,
@@ -17,78 +16,15 @@ import type {
   RestaurantDto,
   Role,
 } from '../types';
-import {
-  CollapsibleForm,
-  ErrorBanner,
-  SuccessBanner,
-  formatPrice,
-} from '../ui';
-
-/**
- * Позиция в корзине.
- *
- * Ключ строим по id блюда, а не по id позиции заказа:
- * заказ может содержать несколько позиций одного блюда,
- * в корзине они должны выглядеть одной строкой.
- */
-interface CartLine {
-  key: string;
-  name: string;
-  price: number;
-  quantity: number;
-}
-
-/** Состояние летящего элемента, который летит в корзину. */
-interface FlyState {
-  name: string;
-  x: number;
-  y: number;
-  dx: number;
-  dy: number;
-}
+import { CollapsibleForm, ErrorBanner, SuccessBanner } from '../ui';
+import { CartPanel, FlyToCart } from './DishCart';
+import type { FlyState } from './DishCart';
+import { DishCard, DishEditCard } from './DishCard';
+import type { DishEdit } from './DishCard';
+import { mergeLine, toCartLines } from './cart';
+import type { CartLine } from './cart';
 
 const FLY_DURATION_MS = 700;
-
-const toCartLines = (items: OrderItemDto[]): CartLine[] => {
-  const lines = new Map<string, CartLine>();
-
-  for (const item of items) {
-    const key = `menu:${item.menuItem.id}`;
-    const existing = lines.get(key);
-
-    if (existing) {
-      existing.quantity += item.quantity;
-
-      continue;
-    }
-
-    lines.set(key, {
-      key,
-      name: item.menuItem.name,
-      price: Number(item.menuItem.price),
-      quantity: item.quantity,
-    });
-  }
-
-  return [...lines.values()];
-};
-
-const mergeLine = (
-  lines: CartLine[],
-  line: CartLine,
-): CartLine[] => {
-  const existing = lines.find((item) => item.key === line.key);
-
-  if (!existing) {
-    return [...lines, line];
-  }
-
-  return lines.map((item) =>
-    item.key === line.key
-      ? { ...item, quantity: item.quantity + line.quantity }
-      : item,
-  );
-};
 
 export default function DishesView({
   restaurant,
@@ -108,6 +44,7 @@ export default function DishesView({
   onBack: () => void;
 }) {
   const t = useT();
+  const canOrder: boolean = canCreateOrder(role);
   const [items, setItems] = useState<MenuItemDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -122,7 +59,7 @@ export default function DishesView({
 
   const [editId, setEditId] = useState<number | null>(null);
 
-  const [edit, setEdit] = useState({
+  const [edit, setEdit] = useState<DishEdit>({
     newName: '',
     newDescription: '',
     newPrice: '',
@@ -148,7 +85,9 @@ export default function DishesView({
       setItems(await api<MenuItemDto[]>(`/menu-items?menuId=${menu.id}`));
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : translate('views.dishes.loadFailed'),
+        err instanceof Error
+          ? err.message
+          : translate('views.dishes.loadFailed'),
       );
     } finally {
       setLoading(false);
@@ -256,7 +195,23 @@ export default function DishesView({
         api(`/menu-items/${id}`, {
           method: 'DELETE',
         }),
-      t('views.dishes.deactivated'));
+      t('views.dishes.deactivated'),
+    );
+
+  const changeEdit = (patch: Partial<DishEdit>) =>
+    setEdit((current) => ({ ...current, ...patch }));
+
+  const changeQty = (id: number, value: string) =>
+    setQty((current) => ({ ...current, [id]: value }));
+
+  const startEdit = (item: MenuItemDto) => {
+    setEditId(item.id);
+    setEdit({
+      newName: item.name,
+      newDescription: item.description,
+      newPrice: String(item.price),
+    });
+  };
 
   /**
    * Запускает анимацию: карточка блюда летит к иконке корзины.
@@ -327,7 +282,11 @@ export default function DishesView({
         // У гостя заказ принадлежит гостевой сессии, а не пользователю.
         const draft = await getOrCreateGuestOrder(restaurant.id);
 
-        const updated = await addGuestOrderItem(draft.order.id, item.id, quantity);
+        const updated = await addGuestOrderItem(
+          draft.order.id,
+          item.id,
+          quantity,
+        );
 
         setCartLines(toCartLines(updated.items));
       } else {
@@ -411,7 +370,11 @@ export default function DishesView({
       )}
 
       {canManage && (
-        <CollapsibleForm title={t('views.dishes.addTitle')} onSubmit={create} busy={busy}>
+        <CollapsibleForm
+          title={t('views.dishes.addTitle')}
+          onSubmit={create}
+          busy={busy}
+        >
           <label>
             {t('views.dishes.nameLatin')}
             <input
@@ -469,153 +432,36 @@ export default function DishesView({
         <div className="cards-grid dishes-grid">
           {items.map((item) =>
             canManage && editId === item.id ? (
-              <div className="card dish-card" key={item.id}>
-                <div className="form-grid">
-                  <label>
-                    {t('views.dishes.name')}
-                    <input
-                      value={edit.newName}
-                      onChange={(e) =>
-                        setEdit({
-                          ...edit,
-                          newName: e.target.value,
-                        })
-                      }
-                    />
-                  </label>
-
-                  <label>
-                    {t('views.dishes.description')}
-                    <input
-                      value={edit.newDescription}
-                      onChange={(e) =>
-                        setEdit({
-                          ...edit,
-                          newDescription: e.target.value,
-                        })
-                      }
-                    />
-                  </label>
-
-                  <label>
-                    {t('views.dishes.price')}
-                    <input
-                      type="number"
-                      min="0.01"
-                      step="0.01"
-                      value={edit.newPrice}
-                      onChange={(e) =>
-                        setEdit({
-                          ...edit,
-                          newPrice: e.target.value,
-                        })
-                      }
-                    />
-                  </label>
-
-                  <div className="inline-form">
-                    <button
-                      className="btn btn-primary btn-sm"
-                      onClick={() => void saveEdit(item.id)}
-                    >
-                      {t('views.dishes.save')}
-                    </button>
-
-                    <button
-                      className="btn btn-ghost btn-sm"
-                      onClick={() => setEditId(null)}
-                    >
-                      {t('views.dishes.cancel')}
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <DishEditCard
+                key={item.id}
+                itemId={item.id}
+                edit={edit}
+                onChange={changeEdit}
+                onSave={saveEdit}
+                onCancel={() => setEditId(null)}
+              />
             ) : (
-              <div className="card dish-card" key={item.id}>
-                <div className="dish-head">
-                  <h3>{item.name}</h3>
-                  <span className="dish-price">{formatPrice(item.price)}</span>
-                </div>
-
-                <p className="dish-description">{item.description}</p>
-
-                {canCreateOrder(role) && (
-                  <div className="inline-form">
-                    <input
-                      type="number"
-                      min="1"
-                      max={ORDER_LIMITS.maxQuantityPerItem}
-                      className="qty-input"
-                      value={qty[item.id] ?? '1'}
-                      onChange={(e) =>
-                        setQty({
-                          ...qty,
-                          [item.id]: e.target.value,
-                        })
-                      }
-                    />
-
-                    <button
-                      className="btn btn-primary btn-sm"
-                      disabled={addingId !== null}
-                      onClick={(event) =>
-                        void addToOrder(
-                          item,
-                          event.currentTarget.closest('.dish-card'),
-                        )
-                      }
-                    >
-                      {t('views.dishes.addToOrder')}
-                    </button>
-                  </div>
-                )}
-
-                {canManage && (
-                  <div className="card-actions">
-                    <button
-                      className="btn btn-ghost btn-sm"
-                      onClick={() => {
-                        setEditId(item.id);
-                        setEdit({
-                          newName: item.name,
-                          newDescription: item.description,
-                          newPrice: String(item.price),
-                        });
-                      }}
-                    >
-                      {t('views.dishes.edit')}
-                    </button>
-
-                    <button
-                      className="btn btn-danger btn-sm"
-                      onClick={() => void remove(item.id)}
-                      disabled={busy}
-                    >
-                      {t('views.dishes.delete')}
-                    </button>
-                  </div>
-                )}
-              </div>
+              <DishCard
+                key={item.id}
+                item={item}
+                canManage={canManage}
+                canOrder={canOrder}
+                busy={busy}
+                adding={addingId !== null}
+                quantity={qty[item.id] ?? '1'}
+                onQuantityChange={changeQty}
+                onAddToOrder={(target, source) =>
+                  void addToOrder(target, source)
+                }
+                onStartEdit={startEdit}
+                onRemove={remove}
+              />
             ),
           )}
         </div>
       )}
 
-      {fly && (
-        <div
-          className="fly-to-cart"
-          style={
-            {
-              '--fly-x': `${fly.x}px`,
-              '--fly-y': `${fly.y}px`,
-              '--fly-dx': `${fly.dx}px`,
-              '--fly-dy': `${fly.dy}px`,
-            } as CSSProperties
-          }
-        >
-          <span className="fly-to-cart__name">{fly.name}</span>
-        </div>
-      )}
+      {fly && <FlyToCart fly={fly} />}
 
       <button
         ref={cartButtonRef}
@@ -634,40 +480,11 @@ export default function DishesView({
       </button>
 
       {cartOpen && (
-        <div className="cart-panel">
-          <div className="cart-panel__head">
-            <span>{t('views.dishes.cartTitle')}</span>
-
-            <button
-              type="button"
-              className="cart-panel__close"
-              onClick={() => setCartOpen(false)}
-              aria-label={t('views.dishes.cartCloseAria')}
-            >
-              ✕
-            </button>
-          </div>
-
-          {cartLines.length === 0 ? (
-            <div className="cart-panel__empty">{t('views.dishes.cartEmpty')}</div>
-          ) : (
-            <ul className="cart-panel__list">
-              {cartLines.map((line) => (
-                <li key={line.key}>
-                  <span className="cart-panel__name">{line.name}</span>
-                  <span className="cart-panel__qty">× {line.quantity}</span>
-                  <span className="cart-panel__price">
-                    {formatPrice(line.price * line.quantity)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="cart-panel__total">
-            {t('views.dishes.total', { price: formatPrice(cartTotal) })}
-          </div>
-        </div>
+        <CartPanel
+          lines={cartLines}
+          total={cartTotal}
+          onClose={() => setCartOpen(false)}
+        />
       )}
     </div>
   );

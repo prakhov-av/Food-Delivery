@@ -12,7 +12,7 @@ export type OrderStatus =
   | 'CANCELLED_CUSTOMER'
   | 'CANCELLED_COURIER'
   | 'CANCELLED_STAFF';
-export const ORDER_STATUSES: OrderStatus[] = [
+const ORDER_STATUSES: OrderStatus[] = [
   'NEW',
   'ACCEPTED',
   'COOKING',
@@ -75,7 +75,7 @@ export interface OrderItemDto {
   quantity: number;
 }
 
-export const CATALOG_MANAGERS: Role[] = ['ADMIN', 'MANAGER'];
+const CATALOG_MANAGERS: Role[] = ['ADMIN', 'MANAGER'];
 
 export const canManageCatalog = (role: Role): boolean =>
   CATALOG_MANAGERS.includes(role);
@@ -200,7 +200,7 @@ export const AUDIT_ACTIONS = [
   'RATE_LIMITED',
 ] as const;
 
-export interface AuditLogDto {
+interface AuditLogDto {
   id: number;
   createdAt: string;
   actorId: number | null;
@@ -245,7 +245,7 @@ export interface GuestOrderDto {
  * Отменённые статусы гостю недоступны: у ассистента нет
  * актуальных данных об отмене заказа.
  */
-export const GUEST_STATUSES: OrderStatus[] = [
+const GUEST_STATUSES: OrderStatus[] = [
   'NEW',
   'ACCEPTED',
   'COOKING',

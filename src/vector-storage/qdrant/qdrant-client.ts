@@ -314,7 +314,7 @@ export class QdrantClient {
     body: unknown,
   ): Promise<AxiosResponse> {
     const config: AxiosRequestConfig = {
-      ...(this.requestConfig ?? {}),
+      ...this.requestConfig,
       timeout: this.requestTimeoutMs,
     };
 

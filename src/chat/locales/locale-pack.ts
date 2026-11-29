@@ -1,6 +1,6 @@
 import { Status } from '../../orders/enums/status.enum';
 
-export interface OrderLabels {
+interface OrderLabels {
   order: string;
   status: string;
   total: string;
