@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignoreDependencies": ["multer", "@types/multer", "aislop"],
+  "workspaces": {
+    ".": {
+      "entry": [
+        "src/main.ts",
+        "src/database/data-source.ts",
+        "src/database/migrations/*.ts",
+        "src/**/*.spec.ts",
+        "scripts/*.ts",
+        "scripts/*.mjs",
+        "test/**/*.ts"
+      ],
+      "project": ["src/**/*.ts", "scripts/**/*.{ts,mjs}", "test/**/*.ts"]
+    },
+    "frontend": {
+      "project": ["src/**/*.{ts,tsx}"]
+    }
+  }
+}
