@@ -125,4 +125,4 @@ export function useLang(): Lang {
 }
 
 export { LANGS, LANG_SHORT, LANG_LABELS } from './types';
-export type { Lang, Vars } from './types';
+export type { Lang } from './types';

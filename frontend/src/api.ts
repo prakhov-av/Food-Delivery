@@ -63,7 +63,7 @@ async function rawRequest(
       ...(hasBody && !isFormData
         ? { 'Content-Type': 'application/json' }
         : {}),
-      ...(options.headers ?? {}),
+      ...options.headers,
     },
     credentials: 'include',
   });
@@ -98,7 +98,7 @@ async function parseError(response: Response): Promise<ApiError> {
   return new ApiError(response.status, message);
 }
 
-export interface ApiOptions extends RequestInit {
+interface ApiOptions extends RequestInit {
   /** Не пытаться обновить токен при 401: нужно для гостевых запросов. */
   skipAuthRefresh?: boolean;
 }

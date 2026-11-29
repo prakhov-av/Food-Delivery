@@ -13,7 +13,7 @@ import { ConfigurationException } from '../exceptions/types/configuration.except
 /**
  * Предоставляет единый интерфейс генерации текстовых ответов и эмбеддингов, скрывая детали выбранного AI-провайдера.
  */
-export interface GenerateOptions {
+interface GenerateOptions {
   classification?: boolean;
 }
 @Injectable()

@@ -8,7 +8,7 @@ import { Status } from '../enums/status.enum';
  * Гость не отменяет заказ: отменённые статусы в цепочку не входят,
  * потому что у ассистента нет актуальных данных об отмене.
  */
-export const GUEST_STATUS_CHAIN: Status[] = [
+const GUEST_STATUS_CHAIN: Status[] = [
   Status.NEW,
   Status.ACCEPTED,
   Status.COOKING,
@@ -22,7 +22,7 @@ export const GUEST_STATUS_CHAIN: Status[] = [
  *
  * Движение возможно только вперёд по цепочке.
  */
-export function getGuestNextStatuses(current: Status): Status[] {
+function getGuestNextStatuses(current: Status): Status[] {
   const index: number = GUEST_STATUS_CHAIN.indexOf(current);
 
   if (index === -1) {

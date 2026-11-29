@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  Logger,
-} from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 
 import { OrdersRepository } from './orders.repository';
 import { OrdersMapper } from './dto/orders.mapper';
@@ -21,13 +17,9 @@ import { UsersService } from '../users/users.service';
 import { GuestSession } from '../guest-sessions/guest-session.entity';
 
 import { GuestOrderDto } from './dto/guest-order.dto';
+import { GuestOrderItems } from './guest-order-items';
 import { checkGuestStatusChange } from './validation/guest-order-status';
-import {
-  MAX_ACTIVE_GUEST_ORDERS,
-  MAX_ITEMS_PER_ORDER,
-  MAX_ORDER_TOTAL,
-  MAX_QUANTITY_PER_ITEM,
-} from './validation/order-limits';
+import { MAX_ACTIVE_GUEST_ORDERS } from './validation/order-limits';
 
 /**
  * Обеспечивает доступ гостевых сессий к собственным заказам.
@@ -38,6 +30,9 @@ import {
 export class GuestOrdersService {
   private readonly logger: Logger = new Logger(GuestOrdersService.name);
 
+  /** Позиции заказа гостя: добавление, изменение и удаление. */
+  private readonly items: GuestOrderItems;
+
   constructor(
     private readonly repository: OrdersRepository,
     private readonly mapper: OrdersMapper,
@@ -46,7 +41,13 @@ export class GuestOrdersService {
     private readonly menuItemsService: MenuItemsService,
     private readonly restaurantsService: RestaurantsService,
     private readonly usersService: UsersService,
-  ) {}
+  ) {
+    this.items = new GuestOrderItems(
+      this.repository,
+      this.orderItemsRepository,
+      this.menuItemsService,
+    );
+  }
 
   /**
    * Возвращает активные заказы гостевой сессии.
@@ -120,8 +121,9 @@ export class GuestOrdersService {
   async getGuestOrdersWithItems(
     guestSession: GuestSession,
   ): Promise<GuestOrderDto[]> {
-    const orders: Order[] =
-      await this.repository.findActiveByGuestSessionId(guestSession.id);
+    const orders: Order[] = await this.repository.findActiveByGuestSessionId(
+      guestSession.id,
+    );
 
     const result: GuestOrderDto[] = [];
 
@@ -162,9 +164,8 @@ export class GuestOrdersService {
       );
     }
 
-    const restaurant = await this.restaurantsService.getActiveEntityById(
-      restaurantId,
-    );
+    const restaurant =
+      await this.restaurantsService.getActiveEntityById(restaurantId);
 
     const order: Order = new Order();
 
@@ -202,67 +203,7 @@ export class GuestOrdersService {
 
     this.checkGuestOrderEditable(order);
 
-    const menuItem = await this.menuItemsService.getActiveEntityWithRestaurantById(
-      menuItemId,
-    );
-
-    if (menuItem.menu.restaurant.id !== order.restaurant.id) {
-      throw new BadRequestException(
-        `Menu item id ${menuItem.id} does not belong to restaurant id ${order.restaurant.id}`,
-      );
-    }
-
-    const activeItems: OrderItem[] =
-      await this.repository.findActiveItemsByOrderId(order.id);
-
-    const existing: OrderItem | undefined = activeItems.find(
-      (item: OrderItem): boolean => item.menuItem.id === menuItem.id,
-    );
-
-    if (existing) {
-      const newQuantity: number = existing.quantity + quantity;
-
-      if (newQuantity > MAX_QUANTITY_PER_ITEM) {
-        throw new BadRequestException(
-          `Item id ${existing.id} cannot contain more than ${MAX_QUANTITY_PER_ITEM} items`,
-        );
-      }
-
-      this.checkTotalLimit(
-        order.id,
-        activeItems.filter(
-          (item: OrderItem): boolean => item.id !== existing.id,
-        ),
-        Number(menuItem.price) * newQuantity,
-      );
-
-      existing.quantity = newQuantity;
-
-      await this.orderItemsRepository.save(existing);
-    } else {
-      if (activeItems.length >= MAX_ITEMS_PER_ORDER) {
-        throw new BadRequestException(
-          `Order id ${order.id} cannot contain more than ${MAX_ITEMS_PER_ORDER} items`,
-        );
-      }
-
-      this.checkTotalLimit(
-        order.id,
-        activeItems,
-        Number(menuItem.price) * quantity,
-      );
-
-      const entity: OrderItem = new OrderItem();
-
-      entity.order = order;
-      entity.menuItem = menuItem;
-      entity.quantity = quantity;
-      entity.active = true;
-
-      await this.orderItemsRepository.save(entity);
-    }
-
-    await this.recalculateOrderTotal(order);
+    await this.items.addItem(order, menuItemId, quantity);
 
     return this.toGuestOrderDto(order);
   }
@@ -280,30 +221,7 @@ export class GuestOrdersService {
 
     this.checkGuestOrderEditable(order);
 
-    const activeItems: OrderItem[] =
-      await this.repository.findActiveItemsByOrderId(order.id);
-
-    const item: OrderItem | undefined = activeItems.find(
-      (orderItem: OrderItem): boolean => orderItem.id === itemId,
-    );
-
-    if (!item) {
-      throw new EntityNotFoundException(OrderItem.name, itemId);
-    }
-
-    this.checkTotalLimit(
-      order.id,
-      activeItems.filter(
-        (orderItem: OrderItem): boolean => orderItem.id !== item.id,
-      ),
-      Number(item.menuItem.price) * newQuantity,
-    );
-
-    item.quantity = newQuantity;
-
-    await this.orderItemsRepository.save(item);
-
-    await this.recalculateOrderTotal(order);
+    await this.items.updateItem(order, itemId, newQuantity);
 
     return this.toGuestOrderDto(order);
   }
@@ -320,22 +238,7 @@ export class GuestOrdersService {
 
     this.checkGuestOrderEditable(order);
 
-    const activeItems: OrderItem[] =
-      await this.repository.findActiveItemsByOrderId(order.id);
-
-    const item: OrderItem | undefined = activeItems.find(
-      (orderItem: OrderItem): boolean => orderItem.id === itemId,
-    );
-
-    if (!item) {
-      throw new EntityNotFoundException(OrderItem.name, itemId);
-    }
-
-    item.active = false;
-
-    await this.orderItemsRepository.save(item);
-
-    await this.recalculateOrderTotal(order);
+    await this.items.removeItem(order, itemId);
 
     return this.toGuestOrderDto(order);
   }
@@ -434,50 +337,12 @@ export class GuestOrdersService {
   }
 
   /**
-   * Проверяет лимит суммы заказа.
-   */
-  private checkTotalLimit(
-    orderId: number,
-    otherItems: OrderItem[],
-    extra: number,
-  ): void {
-    const current: number = otherItems.reduce(
-      (sum: number, item: OrderItem): number =>
-        sum + Number(item.menuItem.price) * item.quantity,
-      0,
-    );
-
-    if (current + extra > MAX_ORDER_TOTAL) {
-      throw new BadRequestException(
-        `Order id ${orderId} total cannot exceed ${MAX_ORDER_TOTAL}`,
-      );
-    }
-  }
-
-  /**
-   * Пересчитывает сумму заказа по активным позициям.
-   */
-  private async recalculateOrderTotal(order: Order): Promise<void> {
-    const items: OrderItem[] =
-      await this.repository.findActiveItemsByOrderId(order.id);
-
-    const total: number = items.reduce(
-      (sum: number, item: OrderItem): number =>
-        sum + Number(item.menuItem.price) * item.quantity,
-      0,
-    );
-
-    order.totalPrice = Math.round(total * 100) / 100;
-
-    await this.repository.save(order);
-  }
-
-  /**
    * Собирает заказ вместе с позициями для ответа API.
    */
   private async toGuestOrderDto(order: Order): Promise<GuestOrderDto> {
-    const items: OrderItem[] =
-      await this.repository.findActiveItemsByOrderId(order.id);
+    const items: OrderItem[] = await this.repository.findActiveItemsByOrderId(
+      order.id,
+    );
 
     return {
       order: this.mapper.mapEntityToDto(order),
