@@ -25,7 +25,7 @@ const CLIENT_IP_HEADER = 'x-client-ip';
 const CLOUDFLARE_IP_HEADER = 'cf-connecting-ip';
 
 /** Cookie идентификатора устройства: ставится фронтом, секретов не содержит. */
-export const DEVICE_COOKIE = 'fd_device';
+const DEVICE_COOKIE = 'fd_device';
 
 /** Cookie гостевой сессии. */
 const GUEST_SESSION_COOKIE = 'guest-session';
@@ -55,7 +55,7 @@ function readHeader(value: string | string[] | undefined): string | null {
 /**
  * Возвращает значение cookie по имени или null.
  */
-export function readCookie(
+function readCookie(
   cookieHeader: string | undefined,
   cookieName: string,
 ): string | null {
@@ -119,7 +119,7 @@ export function resolveClientIp(request: Request): string {
  * Хеширует идентификатор, чтобы в ключах троттлинга
  * и в журнале не лежали почты и токены в открытом виде.
  */
-export function hashIdentifier(value: string): string {
+function hashIdentifier(value: string): string {
   return createHash('sha256').update(value).digest('hex');
 }
 

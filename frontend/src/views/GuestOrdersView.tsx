@@ -6,23 +6,10 @@ import {
   setGuestOrderStatus,
   updateGuestOrderItem,
 } from '../guest';
-import { guestNextStatuses } from '../types';
 import type { GuestOrderDto, OrderStatus } from '../types';
 import { translate, useT } from '../i18n';
-import {
-  ErrorBanner,
-  StatusBadge,
-  SuccessBanner,
-  formatDate,
-  formatPrice,
-  statusLabel,
-} from '../ui';
-
-const itemsTotal = (guestOrder: GuestOrderDto): number =>
-  guestOrder.items.reduce(
-    (sum, item) => sum + Number(item.menuItem.price) * item.quantity,
-    0,
-  );
+import { ErrorBanner, SuccessBanner, statusLabel } from '../ui';
+import { GuestOrderCard } from './GuestOrderCard';
 
 /**
  * Заказы гостевой сессии.
@@ -46,7 +33,9 @@ export default function GuestOrdersView() {
       setOrders(await getGuestOrders());
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : translate('views.guestOrders.loadFailed'),
+        err instanceof Error
+          ? err.message
+          : translate('views.guestOrders.loadFailed'),
       );
     } finally {
       setLoading(false);
@@ -77,7 +66,9 @@ export default function GuestOrdersView() {
       setSuccess(successMessage);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : t('views.guestOrders.operationFailed'),
+        err instanceof Error
+          ? err.message
+          : t('views.guestOrders.operationFailed'),
       );
     } finally {
       setBusy(false);
@@ -93,25 +84,22 @@ export default function GuestOrdersView() {
       }),
     );
 
-  const changeQty = (guestOrder: GuestOrderDto, itemId: number, quantity: number) =>
+  const changeQty = (orderId: number, itemId: number, quantity: number) =>
     run(
-      () => updateGuestOrderItem(guestOrder.order.id, itemId, quantity),
+      () => updateGuestOrderItem(orderId, itemId, quantity),
       t('views.guestOrders.qtyUpdated'),
     );
 
-  const removeItem = (guestOrder: GuestOrderDto, itemId: number) =>
+  const removeItem = (orderId: number, itemId: number) =>
     run(
-      () => removeGuestOrderItem(guestOrder.order.id, itemId),
+      () => removeGuestOrderItem(orderId, itemId),
       t('views.guestOrders.itemRemoved'),
     );
 
   const { active, history } = useMemo(() => {
     const visible = orders.filter(
       (guestOrder) =>
-        !(
-          guestOrder.order.status === 'NEW' &&
-          guestOrder.items.length === 0
-        ),
+        !(guestOrder.order.status === 'NEW' && guestOrder.items.length === 0),
     );
 
     return {
@@ -124,124 +112,16 @@ export default function GuestOrdersView() {
     };
   }, [orders]);
 
-  const renderOrder = (guestOrder: GuestOrderDto) => {
-    const order = guestOrder.order;
-    const list = guestOrder.items;
-    const editable = order.status === 'NEW';
-    const next = guestNextStatuses(order.status);
-
-    return (
-      <div className="card" key={order.id} style={{ padding: 16 }}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: 8,
-          }}
-        >
-          <h3>
-            #{order.id} · {order.restaurant?.name ?? '—'}
-          </h3>
-
-          <StatusBadge status={order.status} />
-        </div>
-
-        <div className="muted" style={{ marginTop: 4 }}>
-          {t('views.guestOrders.guestLine', { date: formatDate(order.createdAt) })}
-        </div>
-
-        {list.length === 0 ? (
-          <div className="muted" style={{ marginTop: 8 }}>
-            {t('views.guestOrders.noItems')}
-          </div>
-        ) : (
-          <ul
-            style={{
-              listStyle: 'none',
-              padding: 0,
-              margin: '8px 0 0',
-            }}
-          >
-            {list.map((item) => (
-              <li
-                key={item.id}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  marginTop: 4,
-                }}
-              >
-                <span style={{ flex: 1 }}>{item.menuItem.name}</span>
-
-                {editable ? (
-                  <>
-                    <button
-                      className="btn btn-ghost btn-sm"
-                      disabled={busy || item.quantity <= 1}
-                      onClick={() =>
-                        void changeQty(guestOrder, item.id, item.quantity - 1)
-                      }
-                    >
-                      −
-                    </button>
-
-                    <span>{item.quantity}</span>
-
-                    <button
-                      className="btn btn-ghost btn-sm"
-                      disabled={busy}
-                      onClick={() =>
-                        void changeQty(guestOrder, item.id, item.quantity + 1)
-                      }
-                    >
-                      +
-                    </button>
-                  </>
-                ) : (
-                  <span>× {item.quantity}</span>
-                )}
-
-                <span className="muted">
-                  {formatPrice(Number(item.menuItem.price) * item.quantity)}
-                </span>
-
-                {editable && (
-                  <button
-                    className="btn btn-danger btn-sm"
-                    disabled={busy}
-                    onClick={() => void removeItem(guestOrder, item.id)}
-                  >
-                    ✕
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div style={{ marginTop: 8 }}>
-          <b>{t('views.guestOrders.total', { price: formatPrice(itemsTotal(guestOrder)) })}</b>
-        </div>
-
-        {next.length > 0 && (
-          <div className="card-actions" style={{ marginTop: 8 }}>
-            {next.map((status) => (
-              <button
-                key={status}
-                className="btn btn-primary btn-sm"
-                disabled={busy || (status === 'ACCEPTED' && list.length === 0)}
-                onClick={() => void changeStatus(order.id, status)}
-              >
-                {statusLabel(status)}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  };
+  const renderOrder = (guestOrder: GuestOrderDto) => (
+    <GuestOrderCard
+      key={guestOrder.order.id}
+      guestOrder={guestOrder}
+      busy={busy}
+      onStatus={changeStatus}
+      onQty={changeQty}
+      onRemove={removeItem}
+    />
+  );
 
   return (
     <div className="view">

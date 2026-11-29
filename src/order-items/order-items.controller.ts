@@ -23,20 +23,28 @@ import { User } from '../users/user.entity';
 import { Roles } from '../auth/types/auth.decorators';
 import { Role } from '../users/enums/role.enum';
 
-import { Audit } from '../audit/audit.decorator';
+import { Audit, AuditMeta } from '../audit/audit.decorator';
 import { AuditAction } from '../audit/audit.enums';
 
 /**
-   * Обрабатывает HTTP-запросы соответствующего ресурса, валидирует входные DTO через инфраструктуру NestJS и делегирует бизнес-операции сервисам.
-   */
+ * Аудит изменений позиции заказа.
+ *
+ * Все операции над позициями пишут в аудит одну и ту же запись, поэтому
+ * набор метаданных задан один раз и переиспользуется.
+ */
+const ORDER_ITEM_AUDIT: AuditMeta = {
+  action: AuditAction.ORDER_ITEM_CHANGED,
+  entityType: 'OrderItem',
+};
+
+/**
+ * Обрабатывает HTTP-запросы соответствующего ресурса, валидирует входные DTO через инфраструктуру NestJS и делегирует бизнес-операции сервисам.
+ */
 @Controller('order-items')
 export class OrderItemsController {
   constructor(private readonly service: OrderItemsService) {}
 
-  @Audit({
-    action: AuditAction.ORDER_ITEM_CHANGED,
-    entityType: 'OrderItem',
-  })
+  @Audit(ORDER_ITEM_AUDIT)
   @Post()
   @Roles(Role.ADMIN, Role.MANAGER, Role.CUSTOMER)
   @HttpCode(HttpStatus.CREATED)
@@ -53,10 +61,7 @@ export class OrderItemsController {
     return this.service.create(saveDto, req.user);
   }
 
-  @Audit({
-    action: AuditAction.ORDER_ITEM_CHANGED,
-    entityType: 'OrderItem',
-  })
+  @Audit(ORDER_ITEM_AUDIT)
   @Get()
   @ApiOkResponse({
     type: OrderItemDto,
@@ -83,10 +88,7 @@ export class OrderItemsController {
     return this.service.getActiveOrderItemById(id, req.user);
   }
 
-  @Audit({
-    action: AuditAction.ORDER_ITEM_CHANGED,
-    entityType: 'OrderItem',
-  })
+  @Audit(ORDER_ITEM_AUDIT)
   @Patch(':id')
   @Roles(Role.ADMIN, Role.MANAGER, Role.CUSTOMER)
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -101,10 +103,7 @@ export class OrderItemsController {
     await this.service.update(id, updateDto, req.user);
   }
 
-  @Audit({
-    action: AuditAction.ORDER_ITEM_CHANGED,
-    entityType: 'OrderItem',
-  })
+  @Audit(ORDER_ITEM_AUDIT)
   @Delete(':id')
   @Roles(Role.ADMIN, Role.MANAGER, Role.CUSTOMER)
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -118,10 +117,7 @@ export class OrderItemsController {
     await this.service.deleteById(id, req.user);
   }
 
-  @Audit({
-    action: AuditAction.ORDER_ITEM_CHANGED,
-    entityType: 'OrderItem',
-  })
+  @Audit(ORDER_ITEM_AUDIT)
   @Patch(':id/restore')
   @Roles(Role.ADMIN, Role.MANAGER, Role.CUSTOMER)
   @HttpCode(HttpStatus.NO_CONTENT)

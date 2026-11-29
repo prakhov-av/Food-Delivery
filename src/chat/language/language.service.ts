@@ -113,10 +113,6 @@ export class LanguageService {
    *
    * Used for long messages only: on short phrases the detector is not
    * reliable enough.
-   *
-   * Решение принимает лучший результат детектора, а не первый
-   * поддерживаемый: иначе французский текст получал немецкий, если
-   * немецкий встречался дальше в списке.
    */
   private detect(message: string): Lang | undefined {
     if (!this.isLongEnough(message)) {

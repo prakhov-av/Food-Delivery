@@ -25,7 +25,7 @@ const logger: Logger = new Logger('AiClient');
  *
  * Вынесены в параметры, чтобы тесты не ждали реальные паузы.
  */
-export interface AiRetryOptions {
+interface AiRetryOptions {
   timeoutMs?: number;
   maxAttempts?: number;
   retryDelaysMs?: number[];

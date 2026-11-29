@@ -17,7 +17,7 @@ import { resolveClientIp } from '../security/client-ip';
 /**
  * Компонент модуля «audit», отвечающий за специализированную часть логики приложения.
  */
-export interface AuditEntry {
+interface AuditEntry {
   action: AuditAction;
   result?: AuditResult;
   actorId?: number | null;
