@@ -60,7 +60,16 @@ describe('EmailService', () => {
       }
     });
 
-    mockConfigService.get.mockReturnValue('test');
+    mockConfigService.get.mockImplementation((key: string) => {
+      switch (key) {
+        case 'NODE_ENV':
+          return 'test';
+        case 'PUBLIC_URL':
+          return undefined;
+        default:
+          return 'test';
+      }
+    });
 
     mockMailerService.sendMail.mockResolvedValue(undefined);
   });
@@ -110,7 +119,34 @@ describe('EmailService', () => {
     expect(mockMailerService.sendMail).toHaveBeenCalledWith(
       expect.objectContaining({
         text: expect.stringContaining(
-          'http://localhost:3000/users/confirm/test-code',
+          'http://localhost:3000/?confirm=test-code',
+        ),
+      }),
+    );
+  });
+
+  it('should build the confirmation link on the public frontend address', async () => {
+    mockConfigService.get.mockImplementation((key: string) => {
+      switch (key) {
+        case 'NODE_ENV':
+          return 'production';
+        case 'PUBLIC_URL':
+          return 'https://fooddelsys.de/';
+        default:
+          return 'test';
+      }
+    });
+
+    const user = {
+      email: 'test@test.com',
+    } as User;
+
+    await service.sendConfirmationEmail(user);
+
+    expect(mockMailerService.sendMail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        text: expect.stringContaining(
+          'https://fooddelsys.de/?confirm=test-code',
         ),
       }),
     );

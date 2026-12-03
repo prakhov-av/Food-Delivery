@@ -5,8 +5,8 @@ import { ConfirmationCodesService } from '../confirmation-codes/confirmation-cod
 import { ConfigService } from '@nestjs/config';
 
 /**
-   * Отправляет электронные письма, используемые прикладными сценариями, в частности для подтверждения регистрации.
-   */
+ * Отправляет электронные письма, используемые прикладными сценариями, в частности для подтверждения регистрации.
+ */
 @Injectable()
 export class EmailService {
   constructor(
@@ -31,15 +31,33 @@ export class EmailService {
     });
   }
 
+  /**
+   * Ссылка для подтверждения регистрации ведёт на фронт, а не на API:
+   * код читает страница авторизации из query-параметра `confirm`.
+   *
+   * PUBLIC_URL — публичный адрес фронта (например, https://fooddelsys.de).
+   * Без него берётся SERVER_HOST, но в проде это адрес самого API,
+   * где SPA не отдаётся, и письмо приводит на пустую страницу.
+   */
   private buildConfirmationLink(codeValue: string): string {
+    const nodeEnv: string = this.configService.get('NODE_ENV') ?? 'development';
+    const publicUrl: string | undefined = this.configService.get('PUBLIC_URL');
+
+    const base: string = publicUrl
+      ? publicUrl.replace(/\/+$/, '')
+      : this.buildFallbackBase(nodeEnv);
+
+    return `${base}/?confirm=${encodeURIComponent(codeValue)}`;
+  }
+
+  private buildFallbackBase(nodeEnv: string): string {
     const host: string = this.configService.getOrThrow('SERVER_HOST');
     const port: string = this.configService.getOrThrow('SERVER_PORT');
-    const nodeEnv: string = this.configService.get('NODE_ENV') ?? 'development';
 
     if (nodeEnv === 'production') {
-      return `https://${host}/users/confirm/${codeValue}`;
+      return `https://${host}`;
     }
 
-    return `http://${host}:${port}/users/confirm/${codeValue}`;
+    return `http://${host}:${port}`;
   }
 }

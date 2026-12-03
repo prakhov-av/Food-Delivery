@@ -64,10 +64,11 @@ backend). Благодаря этому куки — свои, а не стор�
 блокировкой сторонних кук выбрасывают стороннюю куки, и на телефоне ломался
 гостевой режим и чат.
 
-`Origin` каждого меняющего состояние запроса должен быть в `CORS_ORIGINS`,
-иначе CSRF middleware отвечает `403 Invalid request origin`. Запрос без
-заголовка `Origin` принимается, если браузер отметил его как same-origin
-(`Sec-Fetch-Site: same-origin`).
+Запрос, который браузер отметил как same-origin (`Sec-Fetch-Site: same-origin`),
+принимается без проверки списка: этот заголовок ставит сам браузер, из
+JavaScript подделать его нельзя. Поэтому смена домена не роняет гостевой режим
+на том же origin. Остальные запросы должны иметь `Origin` из `CORS_ORIGINS`,
+иначе CSRF middleware отвечает `403 Invalid request origin`.
 
 ## 4. Guest orders and ownership
 

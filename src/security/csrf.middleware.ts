@@ -33,6 +33,27 @@ export class CsrfMiddleware implements NestMiddleware {
       return;
     }
 
+    /**
+     * Запрос с того же сайта браузер отмечает признаком
+     * `Sec-Fetch-Site: same-origin`. Этот заголовок ставит сам браузер,
+     * из JavaScript подделать его нельзя, поэтому такой запрос считаем своим.
+     * Именно так работают запросы фронта через same-origin проксирование на /api.
+     *
+     * Проверка идёт до списка Origin, потому что браузер шлёт `Origin`
+     * и для same-origin POST — из-за этого старая ветка «тот же сайт,
+     * но без Origin» срабатывала только на запросах вообще без Origin
+     * и на деле не работала. Список доменов в CORS_ORIGINS тогда был
+     * единственным, что решало, пустит ли backend запрос: смена домена
+     * без правки переменной окружения роняла весь гостевой режим.
+     */
+    const fetchSite: string | undefined = request.headers['sec-fetch-site'];
+
+    if (fetchSite === 'same-origin') {
+      next();
+
+      return;
+    }
+
     const origin: string | undefined = request.headers.origin;
 
     if (!origin) {
@@ -42,24 +63,13 @@ export class CsrfMiddleware implements NestMiddleware {
         return;
       }
 
-      /**
-       * Запрос с того же сайта браузер иногда отправляет без Origin.
-       * Признак `Sec-Fetch-Site: same-origin` ставит сам браузер
-       * и подделать его из чужого сайта нельзя, поэтому такой запрос
-       * считаем своим. Именно так работают запросы фронта
-       * через same-origin проксирование на /api.
-       */
-      const fetchSite: string | undefined = request.headers['sec-fetch-site'];
-
-      if (fetchSite === 'same-origin') {
-        next();
-
-        return;
-      }
-
       throw new ForbiddenException('Origin header is required');
     }
 
+    /**
+     * Запрос с чужого сайта (`Sec-Fetch-Site: cross-site` или `same-site`):
+     * пропускаем только если домен есть в списке.
+     */
     if (!this.allowedOrigins.has(normalize(origin))) {
       throw new ForbiddenException('Invalid request origin');
     }
