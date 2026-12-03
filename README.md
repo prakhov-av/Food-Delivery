@@ -6,8 +6,8 @@ A food delivery service. Customers order from restaurants, managers confirm and 
 
 The project runs on DigitalOcean (backend and frontend on App Platform, PostgreSQL as a managed database, Qdrant on a Droplet). See [Deployment](#deployment-digitalocean).
 
-- Frontend: https://fds-frontend-app-v4kqn.ondigitalocean.app
-- Backend API: https://fds-app-cke6h.ondigitalocean.app
+- Frontend: https://fooddelsys.de
+- Backend API: https://fds-app-cke6h.ondigitalocean.app (reached from the browser as `/api/*` on the frontend domain)
 
 This is an educational project. Demo accounts and demo data are for local development and presentations only.
 
@@ -97,7 +97,7 @@ Recorded events include logins (successful and failed), registration and confirm
 ### Security
 
 - Rate limiting: 120 requests per minute overall, 10 per minute on login, registration, order creation and chat. When exceeded, the API answers `429`. The counter is keyed by the identity of the request (user, guest session, device) and not by the IP address: behind Cloudflare every visitor shares one address, so a per-IP counter would let one person block the whole site. A second counter by IP guards against spam from a single address, and login attempts are additionally limited per account
-- CSRF protection: every state-changing request (`POST`, `PUT`, `PATCH`, `DELETE`) must carry an `Origin` header that is listed in `CORS_ORIGINS`, otherwise the API answers `403`. A request without `Origin` is accepted when the browser marks it as same-origin (`Sec-Fetch-Site: same-origin`). This matters because the auth cookies are `SameSite=None`
+- CSRF protection: every state-changing request (`POST`, `PUT`, `PATCH`, `DELETE`) must come from a trusted origin. A request the browser marks as same-origin (`Sec-Fetch-Site: same-origin`) is accepted as ours: the browser sets that header itself and JavaScript cannot forge it, so this is what keeps the same-origin setup (`/api/*` on the frontend domain) working even after the domain changes. Everything else must carry an `Origin` header listed in `CORS_ORIGINS`, otherwise the API answers `403`. This matters because the auth cookies are `SameSite=None`
 - The real client address is taken from `X-Client-IP` (the frontend proxy passes it on) or from `CF-Connecting-IP`, so the audit log shows the address of the visitor, not the address of a Cloudflare edge node
 - Request validation rejects unknown fields (`whitelist` and `forbidNonWhitelisted`)
 - Request logs mask passwords and tokens. Chat prompts are logged by size only. Set `CHAT_DEBUG_PROMPTS=true` locally to see full prompts
@@ -237,10 +237,11 @@ Create your `.env` from the provided example (`Copy-Item .env.example .env` in P
 | `QDRANT_API_KEY` | Optional. Sent as the `api-key` header when set. Leave it empty for a local Qdrant without protection |
 | `KNOWLEDGE_DB_COLLECTION_NAME`, `ARCHIVE_DB_COLLECTION_NAME` | Qdrant collections for active and archived document versions |
 | `CHUNK_SIZE`, `CHUNK_OVERLAP` | Chunking of documents, in words. The overlap must be smaller than the size |
-| `CORS_ORIGINS` | Addresses of the frontend, comma separated, for example `http://localhost:5173`. Also used by the CSRF check |
+| `CORS_ORIGINS` | Addresses of the frontend, comma separated, for example `https://fooddelsys.de`. Used by the CSRF check for requests that do not come from the same origin |
 | `CSRF_ALLOW_NO_ORIGIN` | `true` lets requests without an `Origin` header through (Postman, curl, tests). Local use only, never in production |
 | `CHAT_MIN_SCORE` | Optional minimum similarity score of retrieved chunks, `0` (off) by default. See [Known limitations](#known-limitations) before setting it |
-| `SERVER_HOST`, `SERVER_PORT` | Used to build the link in the confirmation email |
+| `SERVER_HOST`, `SERVER_PORT` | Used to build the link in the confirmation email, when `PUBLIC_URL` is not set |
+| `PUBLIC_URL` | Public address of the frontend, for example `https://fooddelsys.de`. The confirmation link in the registration email points there, because the SPA reads the code from the `?confirm=` query parameter |
 | `EMAIL_DRY_RUN` | `true` logs the confirmation link instead of sending an email |
 | `CHAT_DEBUG_PROMPTS` | `true` logs full assistant prompts (local debugging only) |
 | `GUEST_SESSION_TTL_DAYS` | Optional guest-session lifetime in days; defaults to `30` when unset or invalid |
@@ -410,7 +411,7 @@ docker run -d --name qdrant --restart unless-stopped -p 6333:6333 -v qdrant_stor
 
 The volume keeps the data when the container is recreated, `--restart unless-stopped` brings Qdrant back after a reboot. Open port 6333 in the Droplet firewall; the dashboard (`http://<droplet-ip>:6333/dashboard`) asks for the key.
 
-**3. Backend (`fds-app`).** Set the variables from the table above plus the AI provider and mail settings, and mark the secrets as encrypted. Do not set `CSRF_ALLOW_NO_ORIGIN` and `CHAT_DEBUG_PROMPTS` in production. If `CORS_ORIGINS` is empty, every state-changing request, login included, is rejected with `403`. A wrong `QDRANT_URL` or `QDRANT_API_KEY` is not fatal at startup, it shows up later as errors in the chat and in uploads, so check the logs after the first deployment.
+**3. Backend (`fds-app`).** Set the variables from the table above plus the AI provider and mail settings, and mark the secrets as encrypted. Do not set `CSRF_ALLOW_NO_ORIGIN` and `CHAT_DEBUG_PROMPTS` in production. Set `CORS_ORIGINS` to the public domain of the frontend (`https://fooddelsys.de`) and `PUBLIC_URL` to the same address: after a domain change these two are what point the API at the new site. Requests that come from the site itself are recognized by the `Sec-Fetch-Site: same-origin` header and pass the CSRF check even with a stale list, but a stale list still breaks browsers that do not send that header and direct API calls. If `CORS_ORIGINS` is empty, every state-changing request, login included, is rejected with `403`. A wrong `QDRANT_URL` or `QDRANT_API_KEY` is not fatal at startup, it shows up later as errors in the chat and in uploads, so check the logs after the first deployment.
 
 **4. Frontend (`fds-frontend-app`).** Nothing to configure for the API: the frontend calls `/api/*` on its own origin, and nginx inside the container forwards it to the backend. The backend address comes from the `API_UPSTREAM` environment variable (the image already carries the production address as the default; set it only if the backend lives elsewhere). The auth cookies are `Secure` and `SameSite=None`, which works because both apps are served over HTTPS.
 
@@ -424,7 +425,7 @@ The volume keeps the data when the container is recreated, `--restart unless-sto
 2. Qdrant running with an API key, port open
 3. Backend deployed, logs show no Qdrant errors
 4. Frontend deployed, `API_UPSTREAM` points at the backend (the default is the production address)
-5. `CORS_ORIGINS` contains the frontend address
+5. `CORS_ORIGINS` contains the public domain of the frontend, `PUBLIC_URL` points at it too
 6. Knowledge base uploaded, chat checked under every role
 7. Guest mode and the chat checked on a phone
 
@@ -466,7 +467,7 @@ The volume keeps the data when the container is recreated, `--restart unless-sto
 | `429 Too Many Requests` after several logins | Rate limit, wait a minute |
 | The guest mode or the chat does not work on a phone, but works on a desktop | The API is called on a different domain, so the cookie is third-party and the mobile browser drops it. The frontend must call `/api/*` on its own origin (nginx forwards it to the backend) |
 | `401 Guest session is required` right after entering the guest mode | The `guest-session` cookie did not reach the browser: check the `Set-Cookie` of `POST /api/guest-sessions` and that its `Path` is `/` |
-| `403 Invalid request origin` on every POST, login included | The address of the frontend is not in `CORS_ORIGINS` (or the variable is empty). Locally, the Vite address is `http://localhost:5173` |
+| `403 Invalid request origin` on every POST, login included | The address of the frontend is not in `CORS_ORIGINS` (or the variable is empty). After a domain change add the new domain there. Locally, the Vite address is `http://localhost:5173` |
 | `403 Origin header is required` from Postman, curl or tests | Send an `Origin` header from `CORS_ORIGINS`, or set `CSRF_ALLOW_NO_ORIGIN=true` locally |
 | The page is blank and Vite prints `http proxy error` | The backend is not running or has not finished restarting |
 | Every API call in production answers `404` | `API_UPSTREAM` points at the wrong address, or the frontend image still carries the old `VITE_API_URL` build argument and calls the API directly |
