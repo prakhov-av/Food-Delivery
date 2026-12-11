@@ -17,8 +17,11 @@ const SITE_KEY: string = String(
 const SCRIPT_URL =
   'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
-/** Заголовок, в котором backend ждёт токен. */
-export const TURNSTILE_HEADER = 'cf-turnstile-response';
+/**
+ * Заголовок, в котором backend ждёт токен. Не `cf-…`: такие заголовки
+ * Cloudflare вырезает по дороге к серверу.
+ */
+export const TURNSTILE_HEADER = 'x-turnstile-token';
 
 /** Ожидание невидимой проверки. */
 const TOKEN_TIMEOUT_MS = 30_000;

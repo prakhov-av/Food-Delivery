@@ -9,7 +9,12 @@ import type { Request } from 'express';
 import { resolveClientIp } from './client-ip';
 
 /** Заголовок, в котором фронт присылает токен Turnstile. */
-export const TURNSTILE_HEADER = 'cf-turnstile-response';
+/**
+ * Заголовок с токеном Turnstile. Имя без префикса `cf-`: Cloudflare
+ * вырезает такие заголовки из запросов посетителей, и токен до API
+ * не доходил.
+ */
+export const TURNSTILE_HEADER = 'x-turnstile-token';
 
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
