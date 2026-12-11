@@ -502,7 +502,7 @@ describe('Spam protection', (): void => {
       expect(
         await createSession({
           ...viaFrontend('203.0.113.61'),
-          'cf-turnstile-response': 'bad-token',
+          'x-turnstile-token': 'bad-token',
         }),
       ).toBe(403);
     });
@@ -513,7 +513,7 @@ describe('Spam protection', (): void => {
       expect(
         await createSession({
           ...viaFrontend('203.0.113.62'),
-          'cf-turnstile-response': 'good-token',
+          'x-turnstile-token': 'good-token',
         }),
       ).toBe(201);
 
