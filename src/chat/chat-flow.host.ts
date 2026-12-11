@@ -34,7 +34,7 @@ export interface ChatFlowHost {
   finish(ctx: ChatRequestContext, params: FinishParams): Promise<string>;
 
   /**
-   * Проверяет дневной лимит сообщений для идентичности.
+   * Проверяет предохранители расходов на модель перед её вызовом.
    */
   dailyLimitAnswer(ctx: ChatRequestContext): Promise<string | undefined>;
 

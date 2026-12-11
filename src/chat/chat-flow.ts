@@ -114,6 +114,7 @@ export class ChatFlow {
     request: string,
     identity: ChatIdentity,
     explicitLang?: Lang,
+    clientIp?: string,
   ): Promise<string> {
     const userRole: Role = identity.role;
     const ownerKey: string = getChatOwnerKey(identity);
@@ -144,10 +145,25 @@ export class ChatFlow {
       limitChecked: false,
       owner,
       ownerKey,
+      isGuest: identity.kind === 'guest',
+      clientIp,
       userRole,
       request,
       pack,
     };
+
+    // Лимит сообщений на человека проверяется первым: каждое сообщение
+    // тратит лимит, как бы на него ни отвечали дальше.
+    const overLimit: string | undefined =
+      await this.executor.messageLimitAnswer(ctx);
+
+    if (overLimit !== undefined) {
+      return this.executor.finish(ctx, {
+        answer: overLimit,
+        kind: ChatLogKind.NO_ANSWER,
+        documentType: DocumentType.SYSTEM,
+      });
+    }
 
     if (isInjectionAttempt(request)) {
       ctx.branch = ChatBranch.INJECTION;
@@ -216,9 +232,8 @@ export class ChatFlow {
     const lastOrderId: number | undefined =
       this.deps.sessions.lastOrderId(ownerKey);
 
-    // Дневной лимит ограничивает расход на модель, поэтому он проверяется
-    // перед первым вызовом модели, а не перед шаблонными ответами: список
-    // заказов и ответ по номеру остаются доступными всегда.
+    // Предохранители расходов на модель: проверяются перед первым её
+    // вызовом. Шаблонные ответы модель не вызывают и их не тратят.
     const limited: string | undefined =
       await this.executor.dailyLimitAnswer(ctx);
 

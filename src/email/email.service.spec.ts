@@ -151,4 +151,58 @@ describe('EmailService', () => {
       }),
     );
   });
+
+  describe('лимиты отправки', () => {
+    const ORIGINAL_ENV: NodeJS.ProcessEnv = { ...process.env };
+
+    afterEach(() => {
+      process.env = { ...ORIGINAL_ENV };
+    });
+
+    const user = (email: string): User => {
+      const result = new User();
+      result.id = 1;
+      result.email = email;
+      return result;
+    };
+
+    /** Засыпать письмами конкретного человека нельзя. */
+    it('should stop sending to one recipient after the daily limit', async () => {
+      process.env.EMAIL_RECIPIENT_DAILY_LIMIT = '2';
+
+      const sent: boolean[] = [];
+      for (let i = 0; i < 3; i += 1) {
+        sent.push(await service.sendConfirmationEmail(user('Victim@Test.com')));
+      }
+
+      expect(sent).toEqual([true, true, false]);
+      expect(mockMailerService.sendMail).toHaveBeenCalledTimes(2);
+      // Код без письма не выпускается: старая ссылка остаётся рабочей.
+      expect(
+        mockConfirmationCodesService.generateConfirmationCode,
+      ).toHaveBeenCalledTimes(2);
+    });
+
+    /** Предохранитель репутации домена: не обходится сменой получателя. */
+    it('should stop sending to anybody after the global hourly limit', async () => {
+      process.env.EMAIL_GLOBAL_HOURLY_LIMIT = '3';
+
+      for (let i = 0; i < 5; i += 1) {
+        await service.sendConfirmationEmail(user(`user-${i}@test.com`));
+      }
+
+      expect(mockMailerService.sendMail).toHaveBeenCalledTimes(3);
+    });
+
+    it('should count resends against the same limits', async () => {
+      process.env.EMAIL_RECIPIENT_DAILY_LIMIT = '1';
+
+      await service.sendConfirmationEmail(user('a@test.com'));
+
+      await expect(
+        service.resendConfirmationEmail(user('a@test.com'), 'code'),
+      ).resolves.toBe(false);
+      expect(mockMailerService.sendMail).toHaveBeenCalledTimes(1);
+    });
+  });
 });

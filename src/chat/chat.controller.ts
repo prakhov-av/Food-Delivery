@@ -21,6 +21,7 @@ import { ChatHistoryItemDto } from './dto/chat-history-item.dto';
 import type { ChatIdentityRequest } from './types/chat-identity-request';
 import { ChatIdentityGuard } from './chat-identity.guard';
 import { Public } from '../auth/types/auth.decorators';
+import { resolveClientIp } from '../security/client-ip';
 
 /** HTTP API AI-чата для зарегистрированных пользователей и гостевых сессий. */
 @Public()
@@ -34,7 +35,15 @@ export class ChatController {
     entityType: 'Chat',
     includeBody: false,
   })
-  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  /**
+   * 10 в минуту на идентичность и 30 в минуту с адреса. Суточные бюджеты
+   * (на владельца, на адрес гостя, на всех гостей, на весь сервис)
+   * проверяются перед вызовом модели — см. ChatExecutor.
+   */
+  @Throttle({
+    default: { limit: 10, ttl: 60_000 },
+    ip: { limit: 30, ttl: 60_000 },
+  })
   @Post()
   @HttpCode(HttpStatus.OK)
   async askAi(
@@ -45,6 +54,7 @@ export class ChatController {
       chatRequestDto.message,
       request.chatIdentity,
       chatRequestDto.lang,
+      resolveClientIp(request),
     );
   }
 

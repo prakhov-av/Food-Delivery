@@ -1,4 +1,5 @@
 import { api } from './api';
+import { turnstileHeaders } from './turnstile';
 import type { GuestOrderDto, GuestSessionDto } from './types';
 
 /**
@@ -10,6 +11,7 @@ import type { GuestOrderDto, GuestSessionDto } from './types';
 export async function createGuestSession(): Promise<GuestSessionDto> {
   return api<GuestSessionDto>('/guest-sessions', {
     method: 'POST',
+    headers: await turnstileHeaders(),
     skipAuthRefresh: true,
   });
 }

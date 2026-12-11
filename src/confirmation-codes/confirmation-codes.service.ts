@@ -33,6 +33,23 @@ export class ConfirmationCodesService {
   }
 
   /**
+   * Действующий код подтверждения пользователя или null.
+   *
+   * Нужен регистрации: пока код действует, повторная регистрация на ту же
+   * почту не перезаписывает пароль и не выпускает новый код.
+   */
+  async findActiveCode(user: User): Promise<string | null> {
+    const code: ConfirmationCode | null =
+      await this.repository.findLatestByUser(user);
+
+    if (!code || code.expiration <= new Date()) {
+      return null;
+    }
+
+    return code.value;
+  }
+
+  /**
    * Выполняет соответствующую операцию прикладного сценария с использованием зависимостей компонента.
    */
   async validateCodeAndGetUser(codeValue: string): Promise<User> {

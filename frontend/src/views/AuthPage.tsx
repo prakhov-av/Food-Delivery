@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../api';
 import { useT } from '../i18n';
 import LanguageSwitch from '../i18n/LanguageSwitch';
+import { turnstileHeaders } from '../turnstile';
 
 type Tab = 'login' | 'register';
 
@@ -72,6 +73,7 @@ export default function AuthPage({
     void run(async () => {
       await api('/users/register', {
         method: 'POST',
+        headers: await turnstileHeaders(),
         body: JSON.stringify({ email, password, name, phone }),
       });
 

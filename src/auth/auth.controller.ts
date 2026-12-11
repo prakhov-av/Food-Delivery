@@ -7,6 +7,7 @@ import {
   Post,
   Req,
   Res,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { AuthService } from './auth.service';
@@ -19,7 +20,13 @@ import { UserDto } from '../users/dto/user.dto';
 import type { AuthenticatedRequest } from './types/authenticated-request';
 import { AuditService } from '../audit/audit.service';
 import { AuditAction, AuditResult } from '../audit/audit.enums';
-import { resolveAccountTracker } from '../security/client-ip';
+import {
+  ipBucket,
+  resolveAccountTracker,
+  resolveClientIp,
+} from '../security/client-ip';
+import { consumeBudget, hasBudget } from '../security/budgets';
+import { tooManyRequests } from '../security/require-budget';
 
 /**
  * Обрабатывает HTTP-запросы соответствующего ресурса, валидирует входные DTO через инфраструктуру NestJS и делегирует бизнес-операции сервисам.
@@ -66,6 +73,15 @@ export class AuthController {
     @Req() request: express.Request,
     @Res({ passthrough: true }) response: express.Response,
   ): Promise<void> {
+    // Спрей паролей: одна попытка на много разных аккаунтов. Лимит по
+    // аккаунту его не видит, поэтому неудачные входы считаются ещё и
+    // по адресу за час. Удачные входы бюджет не тратят.
+    const ipKey: string = ipBucket(resolveClientIp(request));
+
+    if (!hasBudget('loginFailureIpHourly', ipKey)) {
+      throw tooManyRequests();
+    }
+
     try {
       const tokens: TokenResponseDto = await this.service.login(loginDto);
 
@@ -85,6 +101,10 @@ export class AuthController {
         request,
       });
     } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        consumeBudget('loginFailureIpHourly', ipKey);
+      }
+
       await this.audit.record({
         action: AuditAction.AUTH_LOGIN,
         entityType: 'User',
@@ -98,6 +118,11 @@ export class AuthController {
   }
 
   @Public()
+  /**
+   * Фронт обновляет токен сам, поэтому потолок выше, чем у входа,
+   * но свой: иначе refresh упирался бы в общий счётчик.
+   */
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @Post('/refresh')
   @HttpCode(HttpStatus.OK)
   /**
@@ -145,6 +170,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @Post('/logout')
   @HttpCode(HttpStatus.OK)
   /**

@@ -8,6 +8,8 @@ import { ChatSessions } from './chat-sessions';
 import { ChatRequestContext, FinishParams } from './types/chat-request-context';
 import { LeakGuardService } from './leak-guard.service';
 import { LocalePack } from './locales/locale-pack';
+import { BudgetName, consumeAll } from '../security/budgets';
+import { ipBucket } from '../security/client-ip';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -39,38 +41,84 @@ export class ChatExecutor implements ChatFlowHost {
   }
 
   /**
-   * Проверяет дневной лимит сообщений для идентичности.
+   * Суточный лимит сообщений одного человека (CHAT_MESSAGES_PER_DAY, 50).
    *
-   * Счётчик считается по журналу чата: он уже есть и не требует
-   * дополнительного хранилища.
+   * Считается каждое сообщение, а не только те, что дошли до модели:
+   * шаблонные ответы, ответы из кэша и отклонённые инъекции тоже
+   * тратят лимит. Проверяется на входе, до любой обработки.
+   *
+   * Два счётчика:
+   *  - по журналу чата — переживает рестарт приложения;
+   *  - в памяти — не сбрасывается удалением истории (DELETE /chat/history),
+   *    не пропускает параллельные запросы и для гостей считается ещё и по
+   *    адресу: новая гостевая сессия не даёт новых 50 сообщений.
    */
-  async dailyLimitAnswer(ctx: ChatRequestContext): Promise<string | undefined> {
-    if (this.deps.dailyLimit <= 0) {
-      return undefined;
+  async messageLimitAnswer(
+    ctx: ChatRequestContext,
+  ): Promise<string | undefined> {
+    if (this.deps.dailyLimit > 0) {
+      const since: Date = new Date(Date.now() - DAY_MS);
+
+      const count: number | undefined = await this.safely(
+        'Daily limit check',
+        () => this.deps.chatLogService.countSince(ctx.owner, since),
+      );
+
+      // Сбой проверки не должен блокировать чат: неизвестный счётчик
+      // трактуется как «лимит не исчерпан». Это безопасно, потому что ниже
+      // работает счётчик в памяти, который от базы не зависит.
+      if (count !== undefined && count >= this.deps.dailyLimit) {
+        return ctx.pack.dailyLimitAnswer;
+      }
     }
 
+    const personal: Array<readonly [BudgetName, string?]> = [
+      ['chatOwnerDaily', ctx.ownerKey],
+    ];
+
+    if (ctx.isGuest) {
+      personal.push(['chatGuestIpDaily', ipBucket(ctx.clientIp ?? 'unknown')]);
+    }
+
+    if (!consumeAll(personal)) {
+      this.logger.warn('Chat message limit reached');
+
+      return ctx.pack.dailyLimitAnswer;
+    }
+
+    return undefined;
+  }
+
+  /**
+   * Предохранители расходов на модель: на весь сервис и на всех гостей.
+   *
+   * Проверяются перед первым вызовом модели в запросе. Их нельзя обойти
+   * никакой сменой идентичности. Когда они исчерпаны, пользователь видит
+   * «сервис временно недоступен», а не «ваш лимит исчерпан»: это не его
+   * лимит.
+   */
+  dailyLimitAnswer(ctx: ChatRequestContext): Promise<string | undefined> {
     // Проверка нужна один раз на запрос: запрос может дойти до модели и по
     // пути классификатора, и по пути живых данных.
     if (ctx.limitChecked) {
-      return undefined;
+      return Promise.resolve(undefined);
     }
 
     ctx.limitChecked = true;
 
-    const since: Date = new Date(Date.now() - DAY_MS);
+    const shared: Array<readonly [BudgetName, string?]> = [['chatGlobalDaily']];
 
-    const count: number | undefined = await this.safely(
-      'Daily limit check',
-      () => this.deps.chatLogService.countSince(ctx.owner, since),
-    );
-
-    // Сбой проверки не должен блокировать чат: неизвестный счётчик
-    // трактуется как «лимит не исчерпан».
-    if (count === undefined || count < this.deps.dailyLimit) {
-      return undefined;
+    if (ctx.isGuest) {
+      shared.push(['chatGuestGlobalDaily']);
     }
 
-    return ctx.pack.dailyLimitAnswer;
+    if (!consumeAll(shared)) {
+      this.logger.warn('Chat budget exhausted: shared');
+
+      return Promise.resolve(ctx.pack.unavailableAnswer);
+    }
+
+    return Promise.resolve(undefined);
   }
 
   /**

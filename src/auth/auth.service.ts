@@ -4,6 +4,7 @@ import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
 
 import * as bcrypt from 'bcrypt';
+import { createHash } from 'crypto';
 
 import { TokensService } from './tokens.service';
 import { LoginRequestDto } from './dto/login-request.dto';
@@ -19,13 +20,32 @@ const INVALID_CREDENTIALS = 'Invalid email or password';
 const DUMMY_HASH: string = bcrypt.hashSync('dummy-password', 10);
 
 /**
+ * Сколько устройств одного пользователя держат вход одновременно.
+ * Самое старое вытесняется новым входом.
+ */
+const MAX_REFRESH_TOKENS_PER_USER = 5;
+
+const hashToken = (token: string): string =>
+  createHash('sha256').update(token).digest('hex');
+
+/**
    * Координирует сценарии входа, обновления токенов и выхода пользователя.
    */
 @Injectable()
 export class AuthService {
-  private readonly refreshStorage: Map<string, string> = new Map<
+  /**
+   * Действующие refresh-токены: почта → хеши токенов её устройств.
+   *
+   * Раньше на почту хранился один токен, и вход на втором устройстве
+   * выкидывал первое. Хранятся хеши, а не сами токены.
+   *
+   * Хранилище по-прежнему в памяти процесса: рестарт разлогинивает всех,
+   * а при нескольких репликах токен известен только выдавшей его.
+   * Для этого нужна таблица или Redis — это отдельная задача с миграцией.
+   */
+  private readonly refreshStorage: Map<string, string[]> = new Map<
     string,
-    string
+    string[]
   >();
 
   constructor(
@@ -78,7 +98,7 @@ export class AuthService {
 
     const refreshToken: string = this.tokensService.generateRefreshToken(user);
 
-    this.refreshStorage.set(user.email, refreshToken);
+    this.rememberRefreshToken(user.email, refreshToken);
 
     const tokenDto: TokenResponseDto = new TokenResponseDto();
 
@@ -114,10 +134,9 @@ export class AuthService {
     const email: string =
       this.tokensService.validateRefreshTokenAndGetEmail(refreshToken);
 
-    const savedRefreshToken: string | undefined =
-      this.refreshStorage.get(email);
+    const saved: string[] = this.refreshStorage.get(email) ?? [];
 
-    if (refreshToken !== savedRefreshToken) {
+    if (!saved.includes(hashToken(refreshToken))) {
       throw new UnauthorizedException('Refresh token is invalid');
     }
 
@@ -151,6 +170,23 @@ export class AuthService {
       return;
     }
 
-    this.refreshStorage.delete(email);
+    const remaining: string[] = (this.refreshStorage.get(email) ?? []).filter(
+      (hash: string): boolean => hash !== hashToken(refreshToken),
+    );
+
+    if (remaining.length === 0) {
+      this.refreshStorage.delete(email);
+    } else {
+      this.refreshStorage.set(email, remaining);
+    }
+  }
+
+  private rememberRefreshToken(email: string, refreshToken: string): void {
+    const tokens: string[] = [
+      ...(this.refreshStorage.get(email) ?? []),
+      hashToken(refreshToken),
+    ];
+
+    this.refreshStorage.set(email, tokens.slice(-MAX_REFRESH_TOKENS_PER_USER));
   }
 }

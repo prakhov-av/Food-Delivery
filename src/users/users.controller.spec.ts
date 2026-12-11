@@ -112,7 +112,9 @@ describe('UsersController', () => {
   it('should register a user and return confirmation message', async () => {
     const dto = { email: 'a@test.com' } as any;
 
-    await expect(controller.register(dto)).resolves.toBe(
+    const request = { headers: { 'cf-connecting-ip': '203.0.113.9' } } as any;
+
+    await expect(controller.register(dto, request)).resolves.toBe(
       'Registration complete. Check your email.',
     );
 

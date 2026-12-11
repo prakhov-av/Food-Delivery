@@ -2137,7 +2137,7 @@ describe('ChatService', (): void => {
       expect(aiService.generateResponse).not.toHaveBeenCalled();
     });
 
-    it('should still answer with the order data when the daily limit is reached', async (): Promise<void> => {
+    it('should count order questions against the message limit too', async (): Promise<void> => {
       chatLogService.countSince.mockResolvedValue(1000);
       liveDataService.getLiveData.mockResolvedValue({
         context: 'Заказ №181\nСтатус: готовится',
@@ -2150,8 +2150,10 @@ describe('ChatService', (): void => {
         Role.CUSTOMER,
       );
 
-      // Шаблонный ответ не стоит денег: лимит на модель его не отключает.
-      expect(result).toContain('Заказ №181');
+      // Лимит считает сообщения, а не вызовы модели: после 50 сообщений
+      // не отвечаем и на вопросы о заказах (они видны во вкладке «Заказы»).
+      expect(result).toBe(LOCALE_PACKS[Lang.RU].dailyLimitAnswer);
+      expect(liveDataService.getLiveData).not.toHaveBeenCalled();
       expect(aiService.generateResponse).not.toHaveBeenCalled();
     });
 

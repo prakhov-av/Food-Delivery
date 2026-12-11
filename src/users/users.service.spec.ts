@@ -10,7 +10,7 @@ import { UsersMapper } from './dto/users.mapper';
 import { EmailService } from '../email/email.service';
 import { ConfirmationCodesService } from '../confirmation-codes/confirmation-codes.service';
 import { AuditService } from '../audit/audit.service';
-import { AuditAction } from '../audit/audit.enums';
+import { AuditAction, AuditResult } from '../audit/audit.enums';
 import { Role } from './enums/role.enum';
 import { User } from './user.entity';
 import { UserSaveDto } from './dto/user.save-dto';
@@ -72,12 +72,14 @@ describe('UsersService', (): void => {
           provide: EmailService,
           useValue: {
             sendConfirmationEmail: jest.fn(),
+            resendConfirmationEmail: jest.fn(),
           },
         },
         {
           provide: ConfirmationCodesService,
           useValue: {
             validateCodeAndGetUser: jest.fn(),
+            findActiveCode: jest.fn().mockResolvedValue(null),
           },
         },
         {
@@ -584,7 +586,7 @@ describe('UsersService', (): void => {
       );
     });
 
-    it('should update an existing unconfirmed user during registration', async (): Promise<void> => {
+    it('should update an unconfirmed user whose code has expired', async (): Promise<void> => {
       const user = createUser({
         id: 10,
         email: dto.email,
@@ -594,8 +596,9 @@ describe('UsersService', (): void => {
 
       repository.findByEmail.mockResolvedValue(user);
       repository.save.mockResolvedValue(user);
+      confirmationCodeService.findActiveCode.mockResolvedValue(null);
       audit.record.mockResolvedValue(undefined);
-      emailService.sendConfirmationEmail.mockResolvedValue(undefined);
+      emailService.sendConfirmationEmail.mockResolvedValue(true);
 
       jest
         .spyOn(require('bcrypt'), 'hash')
@@ -614,7 +617,40 @@ describe('UsersService', (): void => {
       );
     });
 
-    it('should reject registration when active email is already in use', async (): Promise<void> => {
+    /**
+     * Перехват незавершённой регистрации: атакующий регистрирует чужую
+     * почту поверх незавершённой регистрации. Пока код действует, пароль
+     * не перезаписывается, а человеку уходит та же ссылка.
+     */
+    it('should not overwrite an unconfirmed user while the code is active', async (): Promise<void> => {
+      const user = createUser({
+        id: 10,
+        email: dto.email,
+        password: 'victim-hash',
+        active: false,
+        deletedAt: null,
+      });
+
+      repository.findByEmail.mockResolvedValue(user);
+      confirmationCodeService.findActiveCode.mockResolvedValue('code-1');
+      emailService.resendConfirmationEmail.mockResolvedValue(true);
+
+      await expect(service.register(dto)).resolves.toBeUndefined();
+
+      expect(user.password).toBe('victim-hash');
+      expect(repository.save).not.toHaveBeenCalled();
+      expect(emailService.sendConfirmationEmail).not.toHaveBeenCalled();
+      expect(emailService.resendConfirmationEmail).toHaveBeenCalledWith(
+        user,
+        'code-1',
+      );
+    });
+
+    /**
+     * Перечисление клиентов: на занятую почту ответ такой же, как на
+     * свободную. Письмо не уходит, попытка пишется в аудит.
+     */
+    it('should answer an active email the same way without sending mail', async (): Promise<void> => {
       const user = createUser({
         email: dto.email,
         active: true,
@@ -622,15 +658,20 @@ describe('UsersService', (): void => {
 
       repository.findByEmail.mockResolvedValue(user);
 
-      await expect(
-        service.register(dto),
-      ).rejects.toBeInstanceOf(RegistrationException);
+      await expect(service.register(dto)).resolves.toBeUndefined();
 
       expect(repository.save).not.toHaveBeenCalled();
       expect(emailService.sendConfirmationEmail).not.toHaveBeenCalled();
+      expect(emailService.resendConfirmationEmail).not.toHaveBeenCalled();
+      expect(audit.record).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: AuditAction.USER_REGISTERED,
+          result: AuditResult.DENIED,
+        }),
+      );
     });
 
-    it('should reject registration for a deleted inactive account', async (): Promise<void> => {
+    it('should answer a deleted account the same way without sending mail', async (): Promise<void> => {
       const user = createUser({
         email: dto.email,
         active: false,
@@ -639,9 +680,7 @@ describe('UsersService', (): void => {
 
       repository.findByEmail.mockResolvedValue(user);
 
-      await expect(
-        service.register(dto),
-      ).rejects.toBeInstanceOf(RegistrationException);
+      await expect(service.register(dto)).resolves.toBeUndefined();
 
       expect(repository.save).not.toHaveBeenCalled();
       expect(emailService.sendConfirmationEmail).not.toHaveBeenCalled();
