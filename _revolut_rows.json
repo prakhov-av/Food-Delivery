@@ -1,0 +1,2893 @@
+[
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "To OTTO Payments GmbH",
+  "amount": "54,94",
+  "balance": "1.095,93",
+  "detail": [
+   "Referenz: CEJ-ZWE-GBZ-MPX",
+   "An: OTTO Payments GmbH, DE12201207003100990333"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1095.93",
+  "amount_d": "54.94",
+  "dir": "out"
+ },
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "77,90",
+  "balance": "1.173,83",
+  "detail": [
+   "Referenz: OBA5LSXIN9JCJMR7N",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1173.83",
+  "amount_d": "77.90",
+  "dir": "in"
+ },
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "To Telekom Deutschland GmbH",
+  "amount": "77,90",
+  "balance": "1.095,93",
+  "detail": [
+   "Referenz: 5633310868",
+   "An: Telekom Deutschland GmbH, DE08250100300000289304"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1095.93",
+  "amount_d": "77.90",
+  "dir": "out"
+ },
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "To OTTO Payments GmbH",
+  "amount": "1,94",
+  "balance": "1.093,99",
+  "detail": [
+   "Referenz: CEJ-ZWE-GBZ-MPX",
+   "An: OTTO Payments GmbH, DE12201207003100990333"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1093.99",
+  "amount_d": "1.94",
+  "dir": "out"
+ },
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "1.193,99",
+  "detail": [
+   "Referenz: OBAOMHICNQ7BIVO7N",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1193.99",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "Refsend",
+  "amount": "96,28",
+  "balance": "1.097,71",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1097.71",
+  "amount_d": "96.28",
+  "dir": "out"
+ },
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "Refsend",
+  "amount": "36,83",
+  "balance": "1.060,88",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1060.88",
+  "amount_d": "36.83",
+  "dir": "out"
+ },
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "Refsend",
+  "amount": "96,28",
+  "balance": "964,60",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "964.60",
+  "amount_d": "96.28",
+  "dir": "out"
+ },
+ {
+  "page": 1,
+  "date": "2026-09-01",
+  "desc": "Refsend",
+  "amount": "96,73",
+  "balance": "867,87",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "867.87",
+  "amount_d": "96.73",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-01",
+  "desc": "Refsend",
+  "amount": "96,72",
+  "balance": "771,15",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "771.15",
+  "amount_d": "96.72",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-01",
+  "desc": "Refsend",
+  "amount": "96,72",
+  "balance": "674,43",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "674.43",
+  "amount_d": "96.72",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-01",
+  "desc": "Refsend",
+  "amount": "116,06",
+  "balance": "558,37",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "558.37",
+  "amount_d": "116.06",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-01",
+  "desc": "Refsend",
+  "amount": "81,24",
+  "balance": "477,13",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "477.13",
+  "amount_d": "81.24",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-01",
+  "desc": "Klarna",
+  "amount": "86,06",
+  "balance": "391,07",
+  "detail": [
+   "An: Klarna*klarna, Stockholm",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "391.07",
+  "amount_d": "86.06",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-01",
+  "desc": "Voxmod",
+  "amount": "58,11",
+  "balance": "332,96",
+  "detail": [
+   "An: Voxmod, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "332.96",
+  "amount_d": "58.11",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-02",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "23,00",
+  "balance": "355,96",
+  "detail": [
+   "Referenz: OBAQ11NTYPFC0GIBX",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "355.96",
+  "amount_d": "23.00",
+  "dir": "in"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-02",
+  "desc": "mopla",
+  "amount": "63,00",
+  "balance": "292,96",
+  "detail": [
+   "An: Mopla Bewegt, Neusass",
+   "Karte: 416598******2042"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "292.96",
+  "amount_d": "63.00",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-02",
+  "desc": "Telekom",
+  "amount": "163,80",
+  "balance": "129,16",
+  "detail": [
+   "An: Telekom Deutschland Gmbh, Bonn",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "129.16",
+  "amount_d": "163.80",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-02",
+  "desc": "Zoo Vertriebs Doebeln",
+  "amount": "5,79",
+  "balance": "123,37",
+  "detail": [
+   "An: Zoo- Vertriebs Doebeln, Doebeln",
+   "Karte: 416598******9559"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "123.37",
+  "amount_d": "5.79",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-02",
+  "desc": "Voxmod",
+  "amount": "96,96",
+  "balance": "26,41",
+  "detail": [
+   "An: Voxmod, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "26.41",
+  "amount_d": "96.96",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-03",
+  "desc": "Refsend",
+  "amount": "25,23",
+  "balance": "1,18",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1.18",
+  "amount_d": "25.23",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-09",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "40,00",
+  "balance": "41,18",
+  "detail": [
+   "Referenz: OBA9YG9ZC4FTN3B20",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "41.18",
+  "amount_d": "40.00",
+  "dir": "in"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-09",
+  "desc": "RUSLAN TULIEI",
+  "amount": "40,40",
+  "balance": "0,78",
+  "detail": [],
+  "fee": "0,40",
+  "net": "40,00",
+  "balance_d": "0.78",
+  "amount_d": "40.40",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-11",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "50,00",
+  "balance": "50,78",
+  "detail": [
+   "Referenz: OBAZR3A2OIGR12R7T",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "50.78",
+  "amount_d": "50.00",
+  "dir": "in"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-11",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "60,00",
+  "balance": "110,78",
+  "detail": [
+   "Referenz: OBA56T79AVQQUW8F8",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "110.78",
+  "amount_d": "60.00",
+  "dir": "in"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-11",
+  "desc": "Aurski",
+  "amount": "47,87",
+  "balance": "62,91",
+  "detail": [
+   "An: Aurski, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "62.91",
+  "amount_d": "47.87",
+  "dir": "out"
+ },
+ {
+  "page": 2,
+  "date": "2026-09-11",
+  "desc": "Aurski",
+  "amount": "61,27",
+  "balance": "1,64",
+  "detail": [
+   "An: Aurski, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1.64",
+  "amount_d": "61.27",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-11",
+  "desc": "Überweisung von DANIELS GONCARONOKS",
+  "amount": "40,00",
+  "balance": "41,64",
+  "detail": [
+   "Referenz: From Daniels G",
+   "Von: DANIELS GONCARONOKS"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "41.64",
+  "amount_d": "40.00",
+  "dir": "in"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-12",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "12,00",
+  "balance": "53,64",
+  "detail": [
+   "Referenz: OBA3JJYSP0PIUXD12",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "53.64",
+  "amount_d": "12.00",
+  "dir": "in"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-12",
+  "desc": "Refsend",
+  "amount": "38,72",
+  "balance": "14,92",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "14.92",
+  "amount_d": "38.72",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-13",
+  "desc": "Refsend",
+  "amount": "13,57",
+  "balance": "1,35",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "1.35",
+  "amount_d": "13.57",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "97,00",
+  "balance": "98,35",
+  "detail": [
+   "Referenz: OBA9SBL6M03EFK4QS",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "98.35",
+  "amount_d": "97.00",
+  "dir": "in"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "To Vetter GmbH",
+  "amount": "63,00",
+  "balance": "35,35",
+  "detail": [
+   "Referenz: MJ0A7VG5",
+   "An: Vetter GmbH, DE53120300000000893131"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "35.35",
+  "amount_d": "63.00",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "50,00",
+  "balance": "85,35",
+  "detail": [
+   "Referenz: OBAMTYKFRAGBD4AC0",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "85.35",
+  "amount_d": "50.00",
+  "dir": "in"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "Grx",
+  "amount": "274,97",
+  "balance": "360,32",
+  "detail": [
+   "Von: Grx, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "360.32",
+  "amount_d": "274.97",
+  "dir": "in"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "Überweisung an DANIELS GONCARONOKS",
+  "amount": "40,85",
+  "balance": "319,47",
+  "detail": [
+   "Referenz: Доброе утро,сладкий",
+   "An: DANIELS GONCARONOKS"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "319.47",
+  "amount_d": "40.85",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "Refsend",
+  "amount": "33,18",
+  "balance": "286,29",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "286.29",
+  "amount_d": "33.18",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "RUSLAN TULIEI",
+  "amount": "10,00",
+  "balance": "276,29",
+  "detail": [],
+  "fee": null,
+  "net": null,
+  "balance_d": "276.29",
+  "amount_d": "10.00",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "Novlooo",
+  "amount": "48,29",
+  "balance": "228,00",
+  "detail": [
+   "An: Novlooo, Kington",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "228.00",
+  "amount_d": "48.29",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "Novlooo",
+  "amount": "32,81",
+  "balance": "195,19",
+  "detail": [
+   "An: Novlooo, Kington",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "195.19",
+  "amount_d": "32.81",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "76,00",
+  "balance": "271,19",
+  "detail": [
+   "Referenz: OBA6ST8MHH6WRZVCS",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "271.19",
+  "amount_d": "76.00",
+  "dir": "in"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-21",
+  "desc": "RUSLAN TULIEI",
+  "amount": "10,10",
+  "balance": "261,09",
+  "detail": [],
+  "fee": "0,10",
+  "net": "10,00",
+  "balance_d": "261.09",
+  "amount_d": "10.10",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-22",
+  "desc": "Refsend",
+  "amount": "48,81",
+  "balance": "212,28",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "212.28",
+  "amount_d": "48.81",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-22",
+  "desc": "Refsend",
+  "amount": "97,61",
+  "balance": "114,67",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "114.67",
+  "amount_d": "97.61",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-22",
+  "desc": "Semite",
+  "amount": "48,27",
+  "balance": "66,40",
+  "detail": [
+   "An: Semite, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "66.40",
+  "amount_d": "48.27",
+  "dir": "out"
+ },
+ {
+  "page": 3,
+  "date": "2026-09-22",
+  "desc": "Novloon",
+  "amount": "63,70",
+  "balance": "2,70",
+  "detail": [
+   "An: Novloon, Kington",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "2.70",
+  "amount_d": "63.70",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-23",
+  "desc": "Überweisung an DANIELS GONCARONOKS",
+  "amount": "0,10",
+  "balance": "2,60",
+  "detail": [
+   "Referenz: To Daniels G",
+   "An: DANIELS GONCARONOKS"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "2.60",
+  "amount_d": "0.10",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-26",
+  "desc": "Revolut Bank UAB Zweigniederlassung Deutschland",
+  "amount": "15,00",
+  "balance": "17,60",
+  "detail": [
+   "Referenz: From Vladyslav A",
+   "Von: VLADYSLAV ARTIUSHYN"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "17.60",
+  "amount_d": "15.00",
+  "dir": "in"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-27",
+  "desc": "Kaufland",
+  "amount": "2,00",
+  "balance": "15,60",
+  "detail": [
+   "An: Kaufland Doebeln 1940, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "15.60",
+  "amount_d": "2.00",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-27",
+  "desc": "Netto Marken-Discount",
+  "amount": "3,63",
+  "balance": "11,97",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "11.97",
+  "amount_d": "3.63",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-27",
+  "desc": "Netto Marken-Discount",
+  "amount": "8,40",
+  "balance": "3,57",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "3.57",
+  "amount_d": "8.40",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-27",
+  "desc": "Karls",
+  "amount": "3,40",
+  "balance": "0,17",
+  "detail": [
+   "An: Karls Tourismus Gmbh, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "0.17",
+  "amount_d": "3.40",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-29",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "38,00",
+  "balance": "38,17",
+  "detail": [
+   "Referenz: OBA1GB9FHF4P1RLC2",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "38.17",
+  "amount_d": "38.00",
+  "dir": "in"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-29",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "138,17",
+  "detail": [
+   "Referenz: OBA4GJWS9UO06LE3A",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "138.17",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "44,00",
+  "balance": "182,17",
+  "detail": [
+   "Referenz: OBAI10HNHR0IPS26Y",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "182.17",
+  "amount_d": "44.00",
+  "dir": "in"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "282,17",
+  "detail": [
+   "Referenz: OBAWI7IVOMAH7BAF4",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "282.17",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "50,00",
+  "balance": "332,17",
+  "detail": [
+   "Referenz: OBAQZTEO9GIMJLS7P",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "332.17",
+  "amount_d": "50.00",
+  "dir": "in"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Refsend",
+  "amount": "98,14",
+  "balance": "234,03",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "234.03",
+  "amount_d": "98.14",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Refsend",
+  "amount": "43,25",
+  "balance": "190,78",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "190.78",
+  "amount_d": "43.25",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Refsend",
+  "amount": "98,29",
+  "balance": "92,49",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "92.49",
+  "amount_d": "98.29",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Lidl",
+  "amount": "2,68",
+  "balance": "89,81",
+  "detail": [
+   "An: Lidl Sagt Danke, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "89.81",
+  "amount_d": "2.68",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "189,81",
+  "detail": [
+   "Referenz: OBABKYDR5J8I73EWA",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "189.81",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Videra Assets",
+  "amount": "36,90",
+  "balance": "152,91",
+  "detail": [
+   "An: Videra Assets, Birmingham",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "152.91",
+  "amount_d": "36.90",
+  "dir": "out"
+ },
+ {
+  "page": 4,
+  "date": "2026-09-30",
+  "desc": "Videra Assets",
+  "amount": "48,60",
+  "balance": "104,31",
+  "detail": [
+   "An: Videra Assets, Birmingham",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "104.31",
+  "amount_d": "48.60",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-09-30",
+  "desc": "RUSLAN TULIEI",
+  "amount": "20,20",
+  "balance": "84,11",
+  "detail": [],
+  "fee": "0,20",
+  "net": "20,00",
+  "balance_d": "84.11",
+  "amount_d": "20.20",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-09-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "184,11",
+  "detail": [
+   "Referenz: OBAK5M1ZF0LZVJFCC",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "184.11",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 5,
+  "date": "2026-09-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "23,00",
+  "balance": "207,11",
+  "detail": [
+   "Referenz: OBADY1MEMZVYQJ09H",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "207.11",
+  "amount_d": "23.00",
+  "dir": "in"
+ },
+ {
+  "page": 5,
+  "date": "2026-09-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "307,11",
+  "detail": [
+   "Referenz: OBAE0I2PFYAXTFSQV",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "307.11",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "Grx",
+  "amount": "111,18",
+  "balance": "418,29",
+  "detail": [
+   "Von: Grx, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "418.29",
+  "amount_d": "111.18",
+  "dir": "in"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "SANIFAIR",
+  "amount": "1,00",
+  "balance": "417,29",
+  "detail": [
+   "An: Sanifair Leipzig Promenad, Leipzig",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "417.29",
+  "amount_d": "1.00",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "Refsend",
+  "amount": "78,58",
+  "balance": "338,71",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "338.71",
+  "amount_d": "78.58",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "Refsend",
+  "amount": "98,33",
+  "balance": "240,38",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "240.38",
+  "amount_d": "98.33",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "Refsend",
+  "amount": "25,68",
+  "balance": "214,70",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "214.70",
+  "amount_d": "25.68",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "Refsend",
+  "amount": "49,33",
+  "balance": "165,37",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "165.37",
+  "amount_d": "49.33",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "mopla",
+  "amount": "63,00",
+  "balance": "102,37",
+  "detail": [
+   "An: Mopla Bewegt, Neusass",
+   "Karte: 416598******2042"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "102.37",
+  "amount_d": "63.00",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "Videra Studio",
+  "amount": "97,54",
+  "balance": "4,83",
+  "detail": [
+   "An: Videra*studio, Birmingham",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "4.83",
+  "amount_d": "97.54",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-01",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "48,00",
+  "balance": "52,83",
+  "detail": [
+   "Referenz: OBACXYBLGFADR63F7",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "52.83",
+  "amount_d": "48.00",
+  "dir": "in"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-02",
+  "desc": "Videra Assets",
+  "amount": "48,85",
+  "balance": "3,98",
+  "detail": [
+   "An: Videra Assets, Birmingham",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "3.98",
+  "amount_d": "48.85",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-02",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "62,00",
+  "balance": "65,98",
+  "detail": [
+   "Referenz: OBAWU0695D1EAGI1J",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "65.98",
+  "amount_d": "62.00",
+  "dir": "in"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-03",
+  "desc": "Free Zone Market",
+  "amount": "62,59",
+  "balance": "3,39",
+  "detail": [
+   "An: Free Zone, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "3.39",
+  "amount_d": "62.59",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-05",
+  "desc": "Überweisung von DANIELS GONCARONOKS",
+  "amount": "12,00",
+  "balance": "15,39",
+  "detail": [
+   "Referenz: From Daniels G",
+   "Von: DANIELS GONCARONOKS"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "15.39",
+  "amount_d": "12.00",
+  "dir": "in"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-05",
+  "desc": "RUSLAN TULIEI",
+  "amount": "11,72",
+  "balance": "3,67",
+  "detail": [],
+  "fee": "0,12",
+  "net": "11,60",
+  "balance_d": "3.67",
+  "amount_d": "11.72",
+  "dir": "out"
+ },
+ {
+  "page": 5,
+  "date": "2026-10-08",
+  "desc": "Netto Marken-Discount",
+  "amount": "2,99",
+  "balance": "0,68",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "0.68",
+  "amount_d": "2.99",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-11",
+  "desc": "Überweisung von DANIELS GONCARONOKS",
+  "amount": "10,00",
+  "balance": "10,68",
+  "detail": [
+   "Referenz: From Daniels G",
+   "Von: DANIELS GONCARONOKS"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "10.68",
+  "amount_d": "10.00",
+  "dir": "in"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-11",
+  "desc": "RUSLAN TULIEI",
+  "amount": "10,10",
+  "balance": "0,58",
+  "detail": [],
+  "fee": "0,10",
+  "net": "10,00",
+  "balance_d": "0.58",
+  "amount_d": "10.10",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-12",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "50,00",
+  "balance": "50,58",
+  "detail": [
+   "Referenz: OBAHP5ZSVYSA7H0WO",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "50.58",
+  "amount_d": "50.00",
+  "dir": "in"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-12",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "50,00",
+  "balance": "100,58",
+  "detail": [
+   "Referenz: OBAMC7AUNTU69TJAM",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "100.58",
+  "amount_d": "50.00",
+  "dir": "in"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-12",
+  "desc": "Skin*ruslan Tuliei",
+  "amount": "278,75",
+  "balance": "379,33",
+  "detail": [
+   "Von: Skin*ruslan Tuliei, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "379.33",
+  "amount_d": "278.75",
+  "dir": "in"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-12",
+  "desc": "RUSLAN TULIEI",
+  "amount": "10,10",
+  "balance": "369,23",
+  "detail": [],
+  "fee": "0,10",
+  "net": "10,00",
+  "balance_d": "369.23",
+  "amount_d": "10.10",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-12",
+  "desc": "Revolut Bank UAB Zweigniederlassung Deutschland",
+  "amount": "17,00",
+  "balance": "352,23",
+  "detail": [
+   "Referenz: To Vladyslav A",
+   "An: VLADYSLAV ARTIUSHYN"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "352.23",
+  "amount_d": "17.00",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-12",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "30,00",
+  "balance": "382,23",
+  "detail": [
+   "Referenz: OBASSIUVSLE6AVL9W",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "382.23",
+  "amount_d": "30.00",
+  "dir": "in"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-12",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "39,00",
+  "balance": "421,23",
+  "detail": [
+   "Referenz: OBACM153XD7A2GGK3",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "421.23",
+  "amount_d": "39.00",
+  "dir": "in"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-13",
+  "desc": "Refsend",
+  "amount": "99,41",
+  "balance": "321,82",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "321.82",
+  "amount_d": "99.41",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-13",
+  "desc": "Skinsmar",
+  "amount": "30,76",
+  "balance": "291,06",
+  "detail": [
+   "An: Skinsmar, Boston",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "291.06",
+  "amount_d": "30.76",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-13",
+  "desc": "Netto Marken-Discount",
+  "amount": "10,49",
+  "balance": "280,57",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "280.57",
+  "amount_d": "10.49",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-13",
+  "desc": "Destream",
+  "amount": "49,22",
+  "balance": "231,35",
+  "detail": [
+   "An: Deserltd, Destream.net",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "231.35",
+  "amount_d": "49.22",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-13",
+  "desc": "Quickpix",
+  "amount": "49,70",
+  "balance": "181,65",
+  "detail": [
+   "An: Qckpix, Tallin",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "181.65",
+  "amount_d": "49.70",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-13",
+  "desc": "Quickpix",
+  "amount": "49,70",
+  "balance": "131,95",
+  "detail": [
+   "An: Qckpix, Tallin",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "131.95",
+  "amount_d": "49.70",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-13",
+  "desc": "Quickpix",
+  "amount": "99,41",
+  "balance": "32,54",
+  "detail": [
+   "An: Qckpix, Tallin",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "32.54",
+  "amount_d": "99.41",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-13",
+  "desc": "Quickpix",
+  "amount": "29,81",
+  "balance": "2,73",
+  "detail": [
+   "An: Qckpix, Tallin",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "2.73",
+  "amount_d": "29.81",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-17",
+  "desc": "Lidl",
+  "amount": "2,08",
+  "balance": "0,65",
+  "detail": [
+   "An: Lidl Sagt Danke, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "0.65",
+  "amount_d": "2.08",
+  "dir": "out"
+ },
+ {
+  "page": 6,
+  "date": "2026-10-27",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "43,44",
+  "balance": "44,09",
+  "detail": [
+   "Referenz: OBA09MYALZRO9Q8EB",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "44.09",
+  "amount_d": "43.44",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-28",
+  "desc": "Refsend",
+  "amount": "39,15",
+  "balance": "4,94",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "4.94",
+  "amount_d": "39.15",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-29",
+  "desc": "Netto Marken-Discount",
+  "amount": "2,93",
+  "balance": "2,01",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "2.01",
+  "amount_d": "2.93",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-29",
+  "desc": "Zahlung von OLHA SLABKA",
+  "amount": "15,00",
+  "balance": "17,01",
+  "detail": [
+   "Von: OLHA SLABKA, DE62217625500009243623"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "17.01",
+  "amount_d": "15.00",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-29",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "35,00",
+  "balance": "52,01",
+  "detail": [
+   "Referenz: OBAELKD5O7ELNZADC",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "52.01",
+  "amount_d": "35.00",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-29",
+  "desc": "Zahlung von OLHA SLABKA",
+  "amount": "440,00",
+  "balance": "492,01",
+  "detail": [
+   "Von: OLHA SLABKA, DE62217625500009243623"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "492.01",
+  "amount_d": "440.00",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-29",
+  "desc": "RUSLAN TULIEI",
+  "amount": "436,00",
+  "balance": "56,01",
+  "detail": [],
+  "fee": null,
+  "net": null,
+  "balance_d": "56.01",
+  "amount_d": "436.00",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "37,00",
+  "balance": "93,01",
+  "detail": [
+   "Referenz: OBAYFEMOQ1WBDYF9C",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "93.01",
+  "amount_d": "37.00",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "193,01",
+  "detail": [
+   "Referenz: OBAO8GJ74P2XDT6WM",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "193.01",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "293,01",
+  "detail": [
+   "Referenz: OBA9SU4F8O0CWARXP",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "293.01",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-30",
+  "desc": "Netto Marken-Discount",
+  "amount": "0,86",
+  "balance": "292,15",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "292.15",
+  "amount_d": "0.86",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-30",
+  "desc": "Refsend",
+  "amount": "29,50",
+  "balance": "262,65",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "262.65",
+  "amount_d": "29.50",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-30",
+  "desc": "Netto Marken-Discount",
+  "amount": "12,56",
+  "balance": "250,09",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "250.09",
+  "amount_d": "12.56",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "50,00",
+  "balance": "300,09",
+  "detail": [
+   "Referenz: OBALZB1V5G6PI196Y",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "300.09",
+  "amount_d": "50.00",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-31",
+  "desc": "Afterfalls",
+  "amount": "98,10",
+  "balance": "201,99",
+  "detail": [
+   "An: Aftrflls, Bucharest",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "201.99",
+  "amount_d": "98.10",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-31",
+  "desc": "Refsend",
+  "amount": "98,05",
+  "balance": "103,94",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "103.94",
+  "amount_d": "98.05",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-31",
+  "desc": "Refsend",
+  "amount": "49,05",
+  "balance": "54,89",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "54.89",
+  "amount_d": "49.05",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-31",
+  "desc": "Refsend",
+  "amount": "49,42",
+  "balance": "5,47",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "5.47",
+  "amount_d": "49.42",
+  "dir": "out"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-31",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "105,47",
+  "detail": [
+   "Referenz: OBA2MCA6OAGXDTWKX",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "105.47",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 7,
+  "date": "2026-10-31",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "205,47",
+  "detail": [
+   "Referenz: OBAWUCOACXOMZDFSO",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "205.47",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 8,
+  "date": "2026-10-31",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "67,00",
+  "balance": "272,47",
+  "detail": [
+   "Referenz: OBAYEKU5RR1Y670J9",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "272.47",
+  "amount_d": "67.00",
+  "dir": "in"
+ },
+ {
+  "page": 8,
+  "date": "2026-10-31",
+  "desc": "RUSLAN TULIEI",
+  "amount": "10,10",
+  "balance": "262,37",
+  "detail": [],
+  "fee": "0,10",
+  "net": "10,00",
+  "balance_d": "262.37",
+  "amount_d": "10.10",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-01",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "362,37",
+  "detail": [
+   "Referenz: OBA4JO0UUHOECVH2V",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "362.37",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-01",
+  "desc": "Afterfalls",
+  "amount": "98,56",
+  "balance": "263,81",
+  "detail": [
+   "An: Aftrflls, Bucharest",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "263.81",
+  "amount_d": "98.56",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-01",
+  "desc": "Afterfalls",
+  "amount": "65,05",
+  "balance": "198,76",
+  "detail": [
+   "An: Aftrflls, Bucharest",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "198.76",
+  "amount_d": "65.05",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-01",
+  "desc": "Quickpix",
+  "amount": "98,56",
+  "balance": "100,20",
+  "detail": [
+   "An: Qckpix, Tallin",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "100.20",
+  "amount_d": "98.56",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-01",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "200,00",
+  "balance": "300,20",
+  "detail": [
+   "Referenz: OBAW79I63WUILFR2M",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "300.20",
+  "amount_d": "200.00",
+  "dir": "in"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-02",
+  "desc": "Nexshop",
+  "amount": "97,40",
+  "balance": "202,80",
+  "detail": [
+   "An: Nexshop, London",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "202.80",
+  "amount_d": "97.40",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-03",
+  "desc": "Lidl",
+  "amount": "22,00",
+  "balance": "180,80",
+  "detail": [
+   "An: Lidl Sagt Danke, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "180.80",
+  "amount_d": "22.00",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-03",
+  "desc": "Afterfalls",
+  "amount": "29,49",
+  "balance": "151,31",
+  "detail": [
+   "An: Aftrflls, Bucharest",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "151.31",
+  "amount_d": "29.49",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-03",
+  "desc": "Afterfalls",
+  "amount": "29,49",
+  "balance": "121,82",
+  "detail": [
+   "An: Aftrflls, Bucharest",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "121.82",
+  "amount_d": "29.49",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-03",
+  "desc": "Netto Marken-Discount",
+  "amount": "5,09",
+  "balance": "116,73",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "116.73",
+  "amount_d": "5.09",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-03",
+  "desc": "Zahlung von OLHA SLABKA",
+  "amount": "29,00",
+  "balance": "145,73",
+  "detail": [
+   "Von: OLHA SLABKA, DE62217625500009243623"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "145.73",
+  "amount_d": "29.00",
+  "dir": "in"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-04",
+  "desc": "Refsend",
+  "amount": "97,88",
+  "balance": "47,85",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "47.85",
+  "amount_d": "97.88",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-04",
+  "desc": "Refsend",
+  "amount": "15,67",
+  "balance": "32,18",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "32.18",
+  "amount_d": "15.67",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-05",
+  "desc": "Nspnor",
+  "amount": "28,97",
+  "balance": "3,21",
+  "detail": [
+   "An: Nordnsp, Vilnius",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "3.21",
+  "amount_d": "28.97",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-05",
+  "desc": "Lidl",
+  "amount": "2,84",
+  "balance": "0,37",
+  "detail": [
+   "An: Lidl Sagt Danke, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "0.37",
+  "amount_d": "2.84",
+  "dir": "out"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-09",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "97,00",
+  "balance": "97,37",
+  "detail": [
+   "Referenz: OBA14Q3IXF9H25GLR",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "97.37",
+  "amount_d": "97.00",
+  "dir": "in"
+ },
+ {
+  "page": 8,
+  "date": "2026-11-09",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "197,37",
+  "detail": [
+   "Referenz: OBAE3D1U3CRIPDVVL",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "197.37",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-09",
+  "desc": "Refsend",
+  "amount": "79,01",
+  "balance": "118,36",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "118.36",
+  "amount_d": "79.01",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-09",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "75,00",
+  "balance": "193,36",
+  "detail": [
+   "Referenz: OBA203JPJF3GJK1I4",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "193.36",
+  "amount_d": "75.00",
+  "dir": "in"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-09",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "293,36",
+  "detail": [
+   "Referenz: OBAJ1KKGI9B7JKXEK",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "293.36",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-09",
+  "desc": "Nanonoble Pte. Ltd.",
+  "amount": "5,54",
+  "balance": "287,82",
+  "detail": [
+   "An: Nanonoble Pte. Ltd., Singapore",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "287.82",
+  "amount_d": "5.54",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-10",
+  "desc": "Refsend",
+  "amount": "98,76",
+  "balance": "189,06",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "189.06",
+  "amount_d": "98.76",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-10",
+  "desc": "Refsend",
+  "amount": "78,78",
+  "balance": "110,28",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "110.28",
+  "amount_d": "78.78",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-10",
+  "desc": "Netto Marken-Discount",
+  "amount": "27,47",
+  "balance": "82,81",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "82.81",
+  "amount_d": "27.47",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-11",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "59,00",
+  "balance": "141,81",
+  "detail": [
+   "Referenz: OBAY2I3V60KYWRTWC",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "141.81",
+  "amount_d": "59.00",
+  "dir": "in"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-11",
+  "desc": "Kik",
+  "amount": "6,58",
+  "balance": "135,23",
+  "detail": [
+   "An: Kik Fil 6131, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "135.23",
+  "amount_d": "6.58",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-11",
+  "desc": "Refsend",
+  "amount": "59,12",
+  "balance": "76,11",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "76.11",
+  "amount_d": "59.12",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-11",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "10,00",
+  "balance": "86,11",
+  "detail": [
+   "Referenz: OBAYL7XCHWDM4YC3E",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "86.11",
+  "amount_d": "10.00",
+  "dir": "in"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-11",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "60,00",
+  "balance": "146,11",
+  "detail": [
+   "Referenz: OBAU21M1X6MV0DGC8",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "146.11",
+  "amount_d": "60.00",
+  "dir": "in"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-12",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "18,00",
+  "balance": "164,11",
+  "detail": [
+   "Referenz: OBAYDUUKYNKHE3MNX",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "164.11",
+  "amount_d": "18.00",
+  "dir": "in"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-12",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "30,00",
+  "balance": "194,11",
+  "detail": [
+   "Referenz: OBAKAOYSU419H5B9U",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "194.11",
+  "amount_d": "30.00",
+  "dir": "in"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-12",
+  "desc": "To Ruslan Tuliei",
+  "amount": "3,88",
+  "balance": "190,23",
+  "detail": [
+   "Referenz: Отправлено из Revolut",
+   "An: Ruslan Tuliei, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "190.23",
+  "amount_d": "3.88",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-12",
+  "desc": "Kaufland",
+  "amount": "12,77",
+  "balance": "177,46",
+  "detail": [
+   "An: Kaufland Doebeln 1940, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "177.46",
+  "amount_d": "12.77",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-12",
+  "desc": "Apotheke Zum Riesensti",
+  "amount": "5,00",
+  "balance": "172,46",
+  "detail": [
+   "An: Apotheke Zum Riesensti, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "172.46",
+  "amount_d": "5.00",
+  "dir": "out"
+ },
+ {
+  "page": 9,
+  "date": "2026-11-12",
+  "desc": "Refsend",
+  "amount": "59,13",
+  "balance": "113,33",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "113.33",
+  "amount_d": "59.13",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-12",
+  "desc": "Refsend",
+  "amount": "59,04",
+  "balance": "54,29",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "54.29",
+  "amount_d": "59.04",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-12",
+  "desc": "Nspnor",
+  "amount": "19,44",
+  "balance": "34,85",
+  "detail": [
+   "An: Nordnsp, Vilnius",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "34.85",
+  "amount_d": "19.44",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-12",
+  "desc": "Refsend",
+  "amount": "29,45",
+  "balance": "5,40",
+  "detail": [
+   "An: Ref Sa Send, Nicosia",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "5.40",
+  "amount_d": "29.45",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-12",
+  "desc": "Zahlung von OLHA SLABKA",
+  "amount": "10,00",
+  "balance": "15,40",
+  "detail": [
+   "Von: OLHA SLABKA, DE62217625500009243623"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "15.40",
+  "amount_d": "10.00",
+  "dir": "in"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-12",
+  "desc": "Nanonoble Pte. Ltd.",
+  "amount": "5,40",
+  "balance": "10,00",
+  "detail": [
+   "Revolut Kurs: 1,00€ = 1,10$ (ECB-Kurs* 1,00€ = 1,11$) 5,95$",
+   "An: Nanonoble Pte. Ltd., Singapore",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "10.00",
+  "amount_d": "5.40",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-14",
+  "desc": "Lidl",
+  "amount": "5,00",
+  "balance": "5,00",
+  "detail": [
+   "An: Lidl Sagt Danke, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "5.00",
+  "amount_d": "5.00",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-14",
+  "desc": "To Ruslan Tuliei",
+  "amount": "5,00",
+  "balance": "0,00",
+  "detail": [
+   "Referenz: Отправлено из Revolut",
+   "An: Ruslan Tuliei, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "0.00",
+  "amount_d": "5.00",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-20",
+  "desc": "Zahlung von OLHA SLABKA",
+  "amount": "30,00",
+  "balance": "30,00",
+  "detail": [
+   "Von: OLHA SLABKA, DE62217625500009243623"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "30.00",
+  "amount_d": "30.00",
+  "dir": "in"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-21",
+  "desc": "ALDI",
+  "amount": "13,10",
+  "balance": "16,90",
+  "detail": [
+   "An: Aldi Nord, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "16.90",
+  "amount_d": "13.10",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-21",
+  "desc": "dm drogerie",
+  "amount": "8,18",
+  "balance": "8,72",
+  "detail": [
+   "An: Dm Drogerie Sagt Danke, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "8.72",
+  "amount_d": "8.18",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-21",
+  "desc": "Zahlung von OLHA SLABKA",
+  "amount": "20,58",
+  "balance": "29,30",
+  "detail": [
+   "Referenz: Verwendungszweck: Lebensmittel . ich leihe dir 20 E, du schuldest mir insgesamt 80 E.",
+   "Von: OLHA SLABKA, DE62217625500009243623"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "29.30",
+  "amount_d": "20.58",
+  "dir": "in"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-22",
+  "desc": "Netto Marken-Discount",
+  "amount": "14,67",
+  "balance": "14,63",
+  "detail": [
+   "An: Netto Marken-discount, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "14.63",
+  "amount_d": "14.67",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-22",
+  "desc": "Nanonoble Pte. Ltd.",
+  "amount": "5,64",
+  "balance": "8,99",
+  "detail": [
+   "An: Nanonoble Pte. Ltd., Singapore",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "8.99",
+  "amount_d": "5.64",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-23",
+  "desc": "Kaufland",
+  "amount": "6,24",
+  "balance": "2,75",
+  "detail": [
+   "An: Kaufland Doebeln 1940, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "2.75",
+  "amount_d": "6.24",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-24",
+  "desc": "Lidl",
+  "amount": "2,10",
+  "balance": "0,65",
+  "detail": [
+   "An: Lidl Sagt Danke, Doebeln",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "0.65",
+  "amount_d": "2.10",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "100,65",
+  "detail": [
+   "Referenz: OBAHP6686PZ935AHY",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "100.65",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-30",
+  "desc": "To DZH GmbH",
+  "amount": "35,00",
+  "balance": "65,65",
+  "detail": [
+   "Referenz: 98998-398300",
+   "An: DZH GmbH, DE83200400000400678900"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "65.65",
+  "amount_d": "35.00",
+  "dir": "out"
+ },
+ {
+  "page": 10,
+  "date": "2026-11-30",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "100,00",
+  "balance": "165,65",
+  "detail": [
+   "Referenz: OBAVHBKJIDKVXZTZ6",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "165.65",
+  "amount_d": "100.00",
+  "dir": "in"
+ },
+ {
+  "page": 11,
+  "date": "2026-11-30",
+  "desc": "To Olha Slabka",
+  "amount": "80,00",
+  "balance": "85,65",
+  "detail": [
+   "Referenz: Rückerstattung für Lebensmittel",
+   "An: Olha Slabka, DE62217625500009243623"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "85.65",
+  "amount_d": "80.00",
+  "dir": "out"
+ },
+ {
+  "page": 11,
+  "date": "2026-11-30",
+  "desc": "RUSLAN TULIEI",
+  "amount": "40,00",
+  "balance": "45,65",
+  "detail": [],
+  "fee": null,
+  "net": null,
+  "balance_d": "45.65",
+  "amount_d": "40.00",
+  "dir": "out"
+ },
+ {
+  "page": 11,
+  "date": "2026-11-30",
+  "desc": "To Golden Rain Finance Limited",
+  "amount": "23,03",
+  "balance": "22,62",
+  "detail": [
+   "Referenz: 122517820-517",
+   "An: Golden Rain Finance Limited, MT55MLLK34223000000021210003282"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "22.62",
+  "amount_d": "23.03",
+  "dir": "out"
+ },
+ {
+  "page": 11,
+  "date": "2026-12-01",
+  "desc": "Einzahlung bei Open Banking",
+  "amount": "200,00",
+  "balance": "222,62",
+  "detail": [
+   "Referenz: OBA39SN72NOXNK1LH",
+   "Von: RUSLAN TULIEI, DE38870961240200140249"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "222.62",
+  "amount_d": "200.00",
+  "dir": "in"
+ },
+ {
+  "page": 11,
+  "date": "2026-12-01",
+  "desc": "To DB Vertrieb GmbH",
+  "amount": "63,00",
+  "balance": "159,62",
+  "detail": [
+   "Referenz: 100032242946",
+   "An: DB Vertrieb GmbH, DE02100100100152517108"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "159.62",
+  "amount_d": "63.00",
+  "dir": "out"
+ },
+ {
+  "page": 11,
+  "date": "2026-12-01",
+  "desc": "RUSLAN TULIEI",
+  "amount": "24,24",
+  "balance": "135,38",
+  "detail": [],
+  "fee": "0,24",
+  "net": "24,00",
+  "balance_d": "135.38",
+  "amount_d": "24.24",
+  "dir": "out"
+ },
+ {
+  "page": 11,
+  "date": "2026-12-01",
+  "desc": "Claude",
+  "amount": "21,42",
+  "balance": "113,96",
+  "detail": [
+   "An: Anthropic* Claude Sub, Dublin 4",
+   "Karte: 416598******5762"
+  ],
+  "fee": null,
+  "net": null,
+  "balance_d": "113.96",
+  "amount_d": "21.42",
+  "dir": "out"
+ }
+]

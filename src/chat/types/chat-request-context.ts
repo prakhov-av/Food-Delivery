@@ -29,6 +29,10 @@ export interface ChatRequestContext {
   owner: ChatOwner;
   /** Ключ диалога в памяти процесса. */
   ownerKey: string;
+  /** Спрашивает гость: у гостей свои суточные бюджеты. */
+  isGuest?: boolean;
+  /** Адрес клиента: по нему считается суточный бюджет гостя. */
+  clientIp?: string;
   /** Роль, от имени которой задан вопрос. */
   userRole: Role;
   /** Исходный текст запроса. */

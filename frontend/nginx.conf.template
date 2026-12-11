@@ -66,6 +66,10 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         # Реальный адрес клиента для троттлинга и журнала аудита.
         proxy_set_header X-Client-IP $frontend_client_ip;
+        # Секрет, по которому API отличает этот прокси от клиента, приславшего
+        # X-Client-IP напрямую. Значение совпадает с TRUSTED_PROXY_SECRET
+        # backend. Пустое значение nginx не отправляет вовсе.
+        proxy_set_header X-Proxy-Secret "${API_PROXY_SECRET}";
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
 

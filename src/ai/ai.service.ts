@@ -16,6 +16,12 @@ import { ConfigurationException } from '../exceptions/types/configuration.except
 interface GenerateOptions {
   classification?: boolean;
 }
+/** Потолок длины ответа чата по умолчанию, токенов. */
+const DEFAULT_ANSWER_MAX_OUTPUT_TOKENS = 800;
+
+/** Классификатор отвечает коротким JSON. */
+const CLASSIFIER_MAX_OUTPUT_TOKENS = 256;
+
 @Injectable()
 export class AiService {
   /**
@@ -67,6 +73,10 @@ export class AiService {
         request.contents = [content];
 
         if (!options?.classification) {
+          request.generationConfig = {
+            maxOutputTokens: this.answerTokenLimit(),
+          };
+
           return this.geminiClient.generateContent(request);
         }
 
@@ -98,6 +108,9 @@ export class AiService {
             this.configService.getOrThrow('OPENAI_MODEL')
           : this.configService.getOrThrow('OPENAI_MODEL');
         request.input = prompt;
+        request.max_output_tokens = options?.classification
+          ? CLASSIFIER_MAX_OUTPUT_TOKENS
+          : this.answerTokenLimit();
 
         return this.openAiClient.generateContent(request);
       }
@@ -156,6 +169,24 @@ export class AiService {
           `${embeddingsAiProvider} embeddings AI provider is not supported`,
         );
     }
+  }
+
+  /**
+   * Потолок длины ответа чата.
+   *
+   * Без него стоимость одного запроса задаёт пользователь: промпт просит
+   * отвечать кратко, но инъекция «напиши эссе на 5000 слов» превращает
+   * один дешёвый запрос в дорогой. Лимиты считают запросы, а не токены,
+   * поэтому потолок на ответ — обязательная часть защиты бюджета.
+   */
+  private answerTokenLimit(): number {
+    const configured: number = Number(
+      this.configService.get('CHAT_MAX_OUTPUT_TOKENS'),
+    );
+
+    return Number.isInteger(configured) && configured > 0
+      ? configured
+      : DEFAULT_ANSWER_MAX_OUTPUT_TOKENS;
   }
 
   private convertTextsToParts(texts: string[]): GeminiPart[] {

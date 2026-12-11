@@ -16,6 +16,8 @@ COPY . .
 # ARG без значения не создаёт переменную окружения: если передать пустое
 # значение, фронт ушёл бы по путям без префикса /api.
 ARG VITE_API_BASE
+# Ключ сайта Cloudflare Turnstile (публичный). Пустой — CAPTCHA выключена.
+ARG VITE_TURNSTILE_SITE_KEY
 
 RUN npm run build
 
@@ -27,6 +29,10 @@ RUN apk add --no-cache ca-certificates
 # Адрес backend, на который nginx проксирует /api.
 # Значение по умолчанию — боевой API, переопределяется переменной окружения.
 ENV API_UPSTREAM=https://fds-app-cke6h.ondigitalocean.app
+# Секрет для API: по нему backend доверяет X-Client-IP (TRUSTED_PROXY_SECRET).
+# Пустое значение по умолчанию: без него шаблон nginx не собрался бы.
+# Задаётся переменной окружения приложения на App Platform, не в образе.
+ENV API_PROXY_SECRET=""
 # Подставлять в шаблон только API_UPSTREAM: остальные $переменные — nginx.
 ENV NGINX_ENVSUBST_FILTER="^API_"
 
