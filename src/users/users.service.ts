@@ -20,7 +20,7 @@ import { EmailService } from '../email/email.service';
 import { ConfirmationCodesService } from '../confirmation-codes/confirmation-codes.service';
 
 import { AuditService } from '../audit/audit.service';
-import { AuditAction } from '../audit/audit.enums';
+import { AuditAction, AuditResult } from '../audit/audit.enums';
 
 /**
    * Реализует пользовательские сценарии: создание и изменение учётных записей, управление ролями, регистрацию, подтверждение и деактивацию пользователей.
@@ -191,22 +191,61 @@ export class UsersService {
   }
 
   /**
-   * Выполняет соответствующую операцию прикладного сценария с использованием зависимостей компонента.
+   * Регистрация клиента.
+   *
+   * Ответ клиенту всегда одинаковый (контроллер отвечает «проверьте
+   * почту»), что бы ни случилось внутри. Иначе по разнице ответов
+   * перебирается база клиентов: «эта почта занята» = «это наш клиент».
+   *
+   * Варианты:
+   *  - почта свободна → пользователь создаётся, уходит письмо;
+   *  - почта подтверждена или удалена → ничего не меняется, письмо
+   *    не отправляется, попытка пишется в аудит;
+   *  - регистрация не подтверждена и код ещё действует → данные НЕ
+   *    перезаписываются, повторно уходит та же ссылка. Раньше повторная
+   *    регистрация перезаписывала пароль и выпускала новый код: атакующий
+   *    регистрировал чужую почту поверх незавершённой регистрации, жертва
+   *    по привычке подтверждала новое письмо — и аккаунт открывался
+   *    паролем атакующего;
+   *  - регистрация не подтверждена и код истёк → данные перезаписываются,
+   *    уходит новый код.
+   *
+   * Письма ограничены лимитами EmailService (на получателя и на сервис).
    */
   async register(registrationDto: UserSaveDto): Promise<void> {
     const email: string = registrationDto.email;
 
     let user: User | null = await this.repository.findByEmail(email);
 
-    if (!user) {
+    if (user && (user.active || user.deletedAt)) {
+      await this.audit.record({
+        action: AuditAction.USER_REGISTERED,
+        entityType: 'User',
+        entityId: user.id,
+        result: AuditResult.DENIED,
+        details: {
+          email,
+          reason: user.active ? 'already registered' : 'deactivated',
+        },
+      });
+
+      return;
+    }
+
+    if (user) {
+      const activeCode: string | null =
+        await this.confirmationCodeService.findActiveCode(user);
+
+      if (activeCode !== null) {
+        await this.emailService.resendConfirmationEmail(user, activeCode);
+
+        return;
+      }
+    } else {
       user = new User();
 
       user.email = email;
       user.active = false;
-    } else if (user.active) {
-      throw new RegistrationException(`Email ${email} already in use`);
-    } else if (user.deletedAt) {
-      throw new RegistrationException(`Email ${email} cannot be registered`);
     }
 
     // Незавершённая регистрация всегда оформляется как клиент.

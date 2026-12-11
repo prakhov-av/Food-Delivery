@@ -22,8 +22,14 @@ import { Lang } from './locales/lang';
 
 const MAX_HISTORY_LIMIT = 100;
 
-/** Сколько сообщений в сутки разрешено одной идентичности. */
-const DEFAULT_DAILY_LIMIT = 100;
+/** Сколько сообщений в сутки разрешено одному человеку. */
+const DEFAULT_DAILY_LIMIT = 50;
+
+/** Настройка лимита сообщений на человека в сутки. */
+const MESSAGE_LIMIT_ENV = 'CHAT_MESSAGES_PER_DAY';
+
+/** Старое имя настройки: игнорируется. */
+const LEGACY_MESSAGE_LIMIT_ENV = 'CHAT_DAILY_LIMIT';
 
 /**
  * Порог релевантности, ниже которого поиск продолжается на другом языке.
@@ -89,8 +95,17 @@ export class ChatService {
         'CHAT_LANG_FALLBACK_MIN_SCORE',
         DEFAULT_LANG_FALLBACK_MIN_SCORE,
       ),
-      dailyLimit: this.readNumber('CHAT_DAILY_LIMIT', DEFAULT_DAILY_LIMIT),
+      dailyLimit: this.readNumber(MESSAGE_LIMIT_ENV, DEFAULT_DAILY_LIMIT),
     });
+
+    // Старое имя настройки (CHAT_DAILY_LIMIT, 100 вызовов модели) больше
+    // не читается: оно могло остаться в окружении сервера и молча
+    // перебить новый лимит. Если оно задано, об этом стоит знать.
+    if (this.configService.get(LEGACY_MESSAGE_LIMIT_ENV) !== undefined) {
+      this.logger.warn(
+        `${LEGACY_MESSAGE_LIMIT_ENV} is ignored, use ${MESSAGE_LIMIT_ENV}`,
+      );
+    }
   }
 
   /**
@@ -129,8 +144,9 @@ export class ChatService {
     request: string,
     identity: ChatIdentity,
     explicitLang?: Lang,
+    clientIp?: string,
   ): Promise<string> {
-    return this.flow.respond(request, identity, explicitLang);
+    return this.flow.respond(request, identity, explicitLang, clientIp);
   }
 
   /** Очищает только память процесса для зарегистрированного пользователя. */

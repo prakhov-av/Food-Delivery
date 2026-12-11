@@ -33,6 +33,14 @@ export class ConfirmationCodesRepository {
     });
   }
 
+  /** Последний код пользователя, если он есть. */
+  async findLatestByUser(user: User): Promise<ConfirmationCode | null> {
+    return this.repository.findOne({
+      where: { user: { id: user.id } },
+      order: { expiration: 'DESC' },
+    });
+  }
+
   /**
    * Выполняет соответствующую операцию прикладного сценария с использованием зависимостей компонента.
    */

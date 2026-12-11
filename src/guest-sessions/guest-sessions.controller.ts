@@ -7,12 +7,16 @@ import {
   Req,
   Res,
   UnauthorizedException,
+  UseGuards,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { Public } from '../auth/types/auth.decorators';
 import type { Request, Response } from 'express';
 import { GuestSessionsService } from './guest-sessions.service';
 import { GUEST_SESSION_COOKIE } from './guest-session.constants';
+import { ipBucket, resolveClientIp } from '../security/client-ip';
+import { requireBudgets } from '../security/require-budget';
+import { TurnstileGuard } from '../security/turnstile.guard';
 
 @Controller('guest-sessions')
 export class GuestSessionsController {
@@ -50,18 +54,32 @@ export class GuestSessionsController {
   @Public()
   @Post()
   /**
-   * Лимит считается по устройству (cookie fd_device), а не по адресу:
-   * за Cloudflare адрес общий у всех посетителей, и общий счётчик
-   * приводил к тому, что вход в гостевой режим упирался в 429.
+   * Создание сессии — это создание новой идентичности: все лимиты чата
+   * и заказов считаются по ней. Поэтому именно создание ограничено
+   * жёстче всего и по тому, что клиент не может подделать:
+   *  - в минуту: по адресу (IPv6 — по /64);
+   *  - в сутки: по адресу (бюджет GUEST_SESSION_IP_DAILY_LIMIT);
+   *  - в минуту на весь сервис (GUEST_SESSION_GLOBAL_MINUTE_LIMIT);
+   *  - CAPTCHA Turnstile, если она включена.
+   *
+   * Раньше лимит шёл по cookie устройства, которую ставит JavaScript:
+   * бот менял её и создавал сессии без ограничений.
    */
+  @UseGuards(TurnstileGuard)
   @Throttle({
-    default: { limit: 20, ttl: 60_000 },
-    ip: { limit: 30, ttl: 60_000 },
+    default: { limit: 10, ttl: 60_000 },
+    ip: { limit: 10, ttl: 60_000 },
   })
   @HttpCode(HttpStatus.CREATED)
   async create(
+    @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ): Promise<{ expiresAt: Date | null }> {
+    requireBudgets([
+      ['guestSessionGlobalMinute'],
+      ['guestSessionIpDaily', ipBucket(resolveClientIp(request))],
+    ]);
+
     const { guestSession, token } =
       await this.guestSessionsService.createSession();
 

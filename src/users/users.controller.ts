@@ -13,7 +13,9 @@ import {
   Post,
   Query,
   Req,
+  UseGuards,
 } from '@nestjs/common';
+import type { Request } from 'express';
 import { ApiOkResponse } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Role } from './enums/role.enum';
@@ -25,6 +27,13 @@ import { Public, Roles } from '../auth/types/auth.decorators';
 import type { AuthenticatedRequest } from '../auth/types/authenticated-request';
 import { Audit } from '../audit/audit.decorator';
 import { AuditAction } from '../audit/audit.enums';
+import {
+  ipBucket,
+  resolveClientIp,
+  resolveIpTracker,
+} from '../security/client-ip';
+import { requireBudgets } from '../security/require-budget';
+import { TurnstileGuard } from '../security/turnstile.guard';
 
 // localhost:3000/users
 /**
@@ -142,18 +151,35 @@ export class UsersController {
   }
 
   @Public()
-  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  /**
+   * Регистрация отправляет письмо, поэтому считается по тому, что клиент
+   * не подделает: по адресу (5 в минуту, REGISTER_IP_HOURLY_LIMIT в час).
+   * Раньше счётчик шёл по cookie, и смена cookie снимала лимит.
+   * Письма дополнительно ограничены по получателю и по сервису
+   * (EmailService).
+   */
+  @UseGuards(TurnstileGuard)
+  @Throttle({
+    default: {
+      limit: 5,
+      ttl: 60_000,
+      getTracker: (request) => resolveIpTracker(request as Request),
+    },
+  })
   @Post('register')
   @HttpCode(HttpStatus.OK)
-  /**
-   * Выполняет соответствующую операцию прикладного сценария с использованием зависимостей компонента.
-   */
-  async register(@Body() registrationDto: UserSaveDto): Promise<string> {
+  async register(
+    @Body() registrationDto: UserSaveDto,
+    @Req() request: Request,
+  ): Promise<string> {
+    requireBudgets([['registerIpHourly', ipBucket(resolveClientIp(request))]]);
+
     await this.service.register(registrationDto);
     return 'Registration complete. Check your email.';
   }
 
   @Public()
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @Get('confirm/:codeValue')
   /**
    * Выполняет соответствующую операцию прикладного сценария с использованием зависимостей компонента.

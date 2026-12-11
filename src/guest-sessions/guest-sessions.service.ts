@@ -1,13 +1,17 @@
 import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
-import { createHash, randomBytes } from 'crypto';
+import { createHash } from 'crypto';
 import { LessThan, Repository } from 'typeorm';
 import { GuestSession } from './guest-session.entity';
 import { DEFAULT_GUEST_SESSION_TTL_DAYS } from './guest-session.constants';
+import { createGuestToken } from '../security/server-tokens';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_GUEST_SESSION_RETENTION_DAYS = 30;
+
+/** Как часто убираются просроченные сессии. */
+const CLEANUP_INTERVAL_MS = 10 * 60 * 1000;
 
 /**
  * Управляет жизненным циклом гостевых сессий.
@@ -20,6 +24,7 @@ export class GuestSessionsService {
   private readonly logger: Logger = new Logger(GuestSessionsService.name);
   private readonly ttlDays: number;
   private readonly retentionDays: number;
+  private lastCleanupAt = 0;
 
   constructor(
     @InjectRepository(GuestSession)
@@ -55,7 +60,9 @@ export class GuestSessionsService {
     guestSession: GuestSession;
     token: string;
   }> {
-    const token = randomBytes(32).toString('hex');
+    // Токен подписан сервером: по подписи лимиты отличают настоящую
+    // сессию от самодельной cookie, не обращаясь к базе.
+    const token = createGuestToken();
     const tokenHash = this.hashToken(token);
 
     const expiresAt = new Date();
@@ -73,7 +80,12 @@ export class GuestSessionsService {
      * Это тот же приём, что и в ChatLogService: никакого планировщика,
      * чистка происходит тогда, когда таблица реально растёт.
      */
-    await this.deleteExpiredSessions();
+    // Не чаще раза в CLEANUP_INTERVAL_MS: под потоком созданий сессий
+    // DELETE на каждый запрос был лишней нагрузкой на базу.
+    if (Date.now() - this.lastCleanupAt >= CLEANUP_INTERVAL_MS) {
+      this.lastCleanupAt = Date.now();
+      await this.deleteExpiredSessions();
+    }
 
     return {
       guestSession: savedSession,

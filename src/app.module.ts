@@ -31,8 +31,7 @@ import { PromptsModule } from './prompts/prompts.module';
 import { AuditModule } from './audit/audit.module';
 import { CsrfMiddleware } from './security/csrf.middleware';
 import { GuestSessionsModule } from './guest-sessions/guest-sessions.module';
-import { resolveIpTracker, resolveThrottleTracker } from './security/client-ip';
-import type { Request } from 'express';
+import { THROTTLE_OPTIONS } from './security/throttle.config';
 
 @Module({
   imports: [
@@ -60,21 +59,11 @@ import type { Request } from 'express';
      *    делили бы один счётчик и 429 получал бы кто угодно;
      *  - ip считает запросы по адресу клиента и служит страховкой
      *    от спама с одного адреса.
+     *
+     * Сами значения лежат в THROTTLE_OPTIONS: оттуда же их берёт тест
+     * защиты от спама, поэтому тест проверяет боевые лимиты.
      */
-    ThrottlerModule.forRoot([
-      {
-        name: 'default',
-        ttl: 60_000,
-        limit: 120,
-        getTracker: (request) => resolveThrottleTracker(request as Request),
-      },
-      {
-        name: 'ip',
-        ttl: 60_000,
-        limit: 120,
-        getTracker: (request) => resolveIpTracker(request as Request),
-      },
-    ]),
+    ThrottlerModule.forRoot(THROTTLE_OPTIONS),
     // TypeOrmModule.forRoot(typeOrmConfig),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
