@@ -34,6 +34,12 @@ const CLIENT_IP_HEADER = 'x-client-ip';
 /** Заголовок с секретом nginx фронта. */
 const PROXY_SECRET_HEADER = 'x-proxy-secret';
 
+/**
+ * Заголовок DigitalOcean App Platform с адресом клиента. App Platform
+ * стоит за Cloudflare и сам ставит этот заголовок на своём входе.
+ */
+const DIGITALOCEAN_IP_HEADER = 'do-connecting-ip';
+
 /** Заголовок Cloudflare с реальным адресом клиента. */
 const CLOUDFLARE_IP_HEADER = 'cf-connecting-ip';
 
@@ -130,8 +136,9 @@ function cameFromTrustedProxy(request: Request): boolean | null {
  *
  * Порядок:
  *  1. `X-Client-IP`, если запрос пришёл от nginx фронта (секрет совпал);
- *  2. `CF-Connecting-IP` — его ставит Cloudflare, подделать нельзя;
- *  3. адрес соединения.
+ *  2. `DO-Connecting-IP` — его ставит вход DigitalOcean App Platform;
+ *  3. `CF-Connecting-IP` — его ставит Cloudflare, подделать нельзя;
+ *  4. адрес соединения.
  */
 export function resolveClientIp(request: Request): string {
   const trusted: boolean | null = cameFromTrustedProxy(request);
@@ -145,6 +152,14 @@ export function resolveClientIp(request: Request): string {
     if (fromFrontendProxy !== null && looksLikeIp(fromFrontendProxy)) {
       return fromFrontendProxy;
     }
+  }
+
+  const fromDigitalOcean: string | null = readHeader(
+    request.headers[DIGITALOCEAN_IP_HEADER],
+  );
+
+  if (fromDigitalOcean !== null && looksLikeIp(fromDigitalOcean)) {
+    return fromDigitalOcean;
   }
 
   const fromCloudflare: string | null = readHeader(

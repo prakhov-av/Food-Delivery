@@ -21,9 +21,18 @@ map $http_x_forwarded_for $forwarded_client_ip {
 
 # Cloudflare присылает реальный адрес клиента в CF-Connecting-IP.
 # Если его нет (запрос пришёл мимо Cloudflare), берём X-Forwarded-For.
-map $http_cf_connecting_ip $frontend_client_ip {
+map $http_cf_connecting_ip $cloudflare_client_ip {
     ""      $forwarded_client_ip;
     default $http_cf_connecting_ip;
+}
+
+# DigitalOcean App Platform сам стоит за Cloudflare и кладёт адрес
+# посетителя в DO-Connecting-IP. В X-Forwarded-For последним стоит адрес
+# узла Cloudflare (162.158.x.x), а не посетителя, поэтому DO-Connecting-IP
+# проверяется первым.
+map $http_do_connecting_ip $frontend_client_ip {
+    ""      $cloudflare_client_ip;
+    default $http_do_connecting_ip;
 }
 
 server {

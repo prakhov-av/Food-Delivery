@@ -93,6 +93,29 @@ describe('client-ip', (): void => {
       expect(ip).toBe('203.0.113.10');
     });
 
+    it('should prefer the DigitalOcean header over Cloudflare', (): void => {
+      const ip: string = resolveClientIp(
+        request({
+          'do-connecting-ip': '203.0.113.20',
+          'cf-connecting-ip': '162.158.110.33',
+        }),
+      );
+
+      expect(ip).toBe('203.0.113.20');
+    });
+
+    it('should still prefer the trusted frontend proxy', (): void => {
+      const ip: string = resolveClientIp(
+        request({
+          'x-client-ip': '203.0.113.30',
+          'x-proxy-secret': process.env.TRUSTED_PROXY_SECRET ?? '',
+          'do-connecting-ip': '10.0.0.5',
+        }),
+      );
+
+      expect(ip).toBe('203.0.113.30');
+    });
+
     it('should fall back to the Cloudflare header', (): void => {
       const ip: string = resolveClientIp(
         request({ 'cf-connecting-ip': '172.71.172.187' }),
