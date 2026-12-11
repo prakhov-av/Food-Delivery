@@ -6,6 +6,8 @@
  *
  * Виджет почти всегда невидим: Cloudflare показывает его, только если
  * сомневается, что перед ним человек (appearance: 'interaction-only').
+ * Тогда виджет появляется по центру экрана поверх затемнения, и пока
+ * человек отвечает, таймер ожидания не идёт.
  */
 
 const SITE_KEY: string = String(
@@ -18,7 +20,11 @@ const SCRIPT_URL =
 /** Заголовок, в котором backend ждёт токен. */
 export const TURNSTILE_HEADER = 'cf-turnstile-response';
 
+/** Ожидание невидимой проверки. */
 const TOKEN_TIMEOUT_MS = 30_000;
+
+/** Ожидание, пока человек проходит видимую проверку. */
+const INTERACTIVE_TIMEOUT_MS = 180_000;
 
 interface TurnstileApi {
   render(
@@ -29,6 +35,8 @@ interface TurnstileApi {
       callback: (token: string) => void;
       'error-callback'?: () => void;
       'expired-callback'?: () => void;
+      'before-interactive-callback'?: () => void;
+      'after-interactive-callback'?: () => void;
     },
   ): string;
   remove(widgetId: string): void;
@@ -84,19 +92,36 @@ export async function getTurnstileToken(): Promise<string | null> {
   }
 
   const turnstile: TurnstileApi = await loadScript();
+
+  // Затемнение появляется, только если Cloudflare попросил человека
+  // пройти проверку. Без него виджет не виден и места не занимает.
+  const overlay: HTMLDivElement = document.createElement('div');
+
+  overlay.className = 'turnstile-overlay';
+  Object.assign(overlay.style, {
+    position: 'fixed',
+    inset: '0',
+    zIndex: '10000',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    background: 'transparent',
+    pointerEvents: 'none',
+  });
+
   const container: HTMLDivElement = document.createElement('div');
 
   container.className = 'turnstile-container';
-  document.body.appendChild(container);
+  container.style.pointerEvents = 'auto';
+  overlay.appendChild(container);
+  document.body.appendChild(overlay);
 
   let widgetId: string | null = null;
 
   try {
     return await new Promise<string>((resolve, reject) => {
-      const timer = window.setTimeout(
-        () => reject(new Error('Captcha timed out')),
-        TOKEN_TIMEOUT_MS,
-      );
+      const fail = (): void => reject(new Error('Captcha timed out'));
+      let timer: number = window.setTimeout(fail, TOKEN_TIMEOUT_MS);
 
       widgetId = turnstile.render(container, {
         sitekey: SITE_KEY,
@@ -113,6 +138,13 @@ export async function getTurnstileToken(): Promise<string | null> {
           window.clearTimeout(timer);
           reject(new Error('Captcha expired'));
         },
+        'before-interactive-callback': () => {
+          // Человеку нужно время: даём больше и показываем затемнение.
+          window.clearTimeout(timer);
+          timer = window.setTimeout(fail, INTERACTIVE_TIMEOUT_MS);
+          overlay.style.background = 'rgba(0, 0, 0, 0.35)';
+          overlay.style.pointerEvents = 'auto';
+        },
       });
     });
   } finally {
@@ -120,7 +152,7 @@ export async function getTurnstileToken(): Promise<string | null> {
       turnstile.remove(widgetId);
     }
 
-    container.remove();
+    overlay.remove();
   }
 }
 
